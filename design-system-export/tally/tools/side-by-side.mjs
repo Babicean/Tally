@@ -1,0 +1,32 @@
+import { chromium } from "playwright";
+import fs from "node:fs";
+const src = fs.readFileSync("capture.mjs", "utf8");
+const seedSrc = src.slice(src.indexOf("function seed(opts)"), src.indexOf("const browser = await chromium.launch"));
+const OUT = "/tmp/claude-0/s/775355799286/scratchpad/pv/sbs"; fs.mkdirSync(OUT, { recursive: true });
+const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+const ctxOpts = { viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, colorScheme: "light", timezoneId: "Australia/Sydney", locale: "en-AU" };
+// app
+const actx = await b.newContext(ctxOpts);
+const ap = await actx.newPage(); await ap.clock.setFixedTime(new Date("2026-12-09T18:30:00+11:00"));
+await ap.addInitScript(`(${seedSrc.replace("function seed(opts)", "function (opts)")})({})`);
+await ap.goto("http://localhost:4173/"); await ap.evaluate(() => document.fonts.ready); await ap.waitForTimeout(4300);
+await ap.locator(".card.add-card").screenshot({ path: `${OUT}/app-addcard.png` });
+await ap.locator(".tabbar").screenshot({ path: `${OUT}/app-tabbar.png` });
+await ap.locator(".entry-row").first().screenshot({ path: `${OUT}/app-entryrow.png` });
+await ap.click('.tab:has-text("Menu")'); await ap.waitForTimeout(500);
+await ap.locator(".menu-row").first().screenshot({ path: `${OUT}/app-menurow.png` });
+await ap.click(".settings-btn"); await ap.waitForTimeout(600);
+await ap.locator(".sheet .seg").first().screenshot({ path: `${OUT}/app-seg.png` });
+await ap.locator(".sheet .settings-row").nth(1).screenshot({ path: `${OUT}/app-switchrow.png` });
+await actx.close();
+// catalogue
+const pctx = await b.newContext({ ...ctxOpts, viewport: { width: 412, height: 915 } });
+const pp = await pctx.newPage(); await pp.goto("file:///home/user/Tally/design-system-export/tally/preview.html"); await pp.evaluate(() => document.fonts.ready); await pp.waitForTimeout(900);
+await pp.locator("#pv-addform").screenshot({ path: `${OUT}/pv-addcard.png` });
+await pp.locator("#navigation .tabbar").screenshot({ path: `${OUT}/pv-tabbar.png` });
+await pp.locator("#pv-entries .entry-row").first().screenshot({ path: `${OUT}/pv-entryrow.png` });
+await pp.locator("#pv-menu .menu-row").first().screenshot({ path: `${OUT}/pv-menurow.png` });
+await pp.locator('#selection .seg').first().screenshot({ path: `${OUT}/pv-seg.png` });
+await pp.locator('#selection .settings-row').first().screenshot({ path: `${OUT}/pv-switchrow.png` });
+await b.close();
+console.log("ok");

@@ -1,0 +1,648 @@
+{
+ "meta": {
+  "sourceCommit": "6125e3a9e941e861d790fec56e9b12f2a5ae6be6",
+  "sourceBranch": "claude/tally-delighters",
+  "appVersion": "2.20.1",
+  "capturedWith": "Playwright 1.58.2, Chromium 158.0.8127.88",
+  "server": "vite preview of `npm run build` (production bundle)",
+  "fixedClock": "2026-12-09T18:30:00+11:00",
+  "timezone": "Australia/Sydney",
+  "locale": "en-AU",
+  "referenceViewport": "412x915 CSS px, deviceScaleFactor 2, isMobile, hasTouch",
+  "note": "Web build in desktop Chromium emulating a phone. Not the Android WebView or iOS WKWebView. Native safe-area insets are 0 here."
+ },
+ "screens": [
+  {
+   "file": "screens/welcome--light.png",
+   "viewport": "412x915",
+   "screen": "Welcome (first launch)",
+   "theme": "light",
+   "accent": "azure"
+  },
+  {
+   "file": "screens/today--light.png",
+   "viewport": "412x915",
+   "screen": "Today (goal ring, macros, chips, add form)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/today-full--light.png",
+   "viewport": "412x915",
+   "screen": "Today (full scroll height)",
+   "theme": "light",
+   "full": true
+  },
+  {
+   "file": "screens/today-scrolled--light.png",
+   "viewport": "412x915",
+   "screen": "Today scrolled to entries; floating tab bar and scrim",
+   "theme": "light"
+  },
+  {
+   "file": "screens/state-field-focus--light.png",
+   "screen": "Add form: field focus-within",
+   "theme": "light",
+   "viewport": "element"
+  },
+  {
+   "file": "screens/state-add-error--light.png",
+   "screen": "Add form: empty submit -> invalid field + error",
+   "theme": "light",
+   "viewport": "element"
+  },
+  {
+   "file": "screens/state-add-macros--light.png",
+   "screen": "Add form: + macros revealed",
+   "theme": "light",
+   "viewport": "element"
+  },
+  {
+   "file": "screens/toast-confirm--light.png",
+   "viewport": "412x915",
+   "screen": "Confirm toast after one-tap chip log (fly-to-total in flight)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/toast-undo--light.png",
+   "viewport": "412x915",
+   "screen": "Undo toast after deleting an entry",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-edit-entry--light.png",
+   "viewport": "412x915",
+   "screen": "Edit entry sheet",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-menu-pick--light.png",
+   "viewport": "412x915",
+   "screen": "From the Menu picker sheet",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-weight--light.png",
+   "viewport": "412x915",
+   "screen": "Weight sheet (single-field sheet)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-settings-top--light.png",
+   "viewport": "412x915",
+   "screen": "Settings sheet (top)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-settings-middle--light.png",
+   "viewport": "412x915",
+   "screen": "Settings sheet (middle: tracking switches + target grids)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-settings-bottom--light.png",
+   "viewport": "412x915",
+   "screen": "Settings sheet (bottom: your data, account row, footer)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-account-signed-out--light.png",
+   "viewport": "412x915",
+   "screen": "Account pane (signed out, drill-in)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-account-login--light.png",
+   "viewport": "412x915",
+   "screen": "Account pane: log-in form",
+   "theme": "light"
+  },
+  {
+   "file": "screens/today-hero-page1-dots--light.png",
+   "viewport": "412x915",
+   "screen": "Today hero with page dots (micros on)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/today-hero-page2--light.png",
+   "viewport": "412x915",
+   "screen": "Today hero page 2: electrolytes + caffeine rows",
+   "theme": "light"
+  },
+  {
+   "file": "screens/today-no-goal--light.png",
+   "viewport": "412x915",
+   "screen": "Today without a goal (free-standing total, ghost pill)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-goal--light.png",
+   "viewport": "412x915",
+   "screen": "Goal sheet",
+   "theme": "light"
+  },
+  {
+   "file": "screens/today-over-goal--light.png",
+   "viewport": "412x915",
+   "screen": "Today past the goal grace band (warn amber ring)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/today-empty--light.png",
+   "viewport": "412x915",
+   "screen": "Today with nothing logged (empty state card)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/toast-streak--light.png",
+   "viewport": "412x915",
+   "screen": "Streak toast + particle burst on first log of the day",
+   "theme": "light"
+  },
+  {
+   "file": "screens/state-topbar-greeting--light.png",
+   "screen": "Top bar greeting phase (first ~3.8 s)",
+   "theme": "light",
+   "viewport": "element"
+  },
+  {
+   "file": "screens/state-topbar-weekday--light.png",
+   "screen": "Top bar resting weekday",
+   "theme": "light",
+   "viewport": "element"
+  },
+  {
+   "file": "screens/menu--light.png",
+   "viewport": "412x915",
+   "screen": "Menu tab (list card, pin + log actions)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-menu-item-new--light.png",
+   "viewport": "412x915",
+   "screen": "New menu item sheet (category grid)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-menu-item-edit--light.png",
+   "viewport": "412x915",
+   "screen": "Edit item sheet (selected category, destructive secondary)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-meal--light.png",
+   "viewport": "412x915",
+   "screen": "New meal sheet (checklist picker, running total)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/menu-empty--light.png",
+   "viewport": "412x915",
+   "screen": "Menu empty state",
+   "theme": "light"
+  },
+  {
+   "file": "screens/history--light.png",
+   "viewport": "412x915",
+   "screen": "History (Insights card)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/state-chart-tap--light.png",
+   "screen": "Bar chart with a tapped day (value label, others dimmed)",
+   "theme": "light",
+   "viewport": "element"
+  },
+  {
+   "file": "screens/history-full--light.png",
+   "viewport": "412x915",
+   "screen": "History (full scroll height)",
+   "theme": "light",
+   "full": true
+  },
+  {
+   "file": "screens/history-days--light.png",
+   "viewport": "412x915",
+   "screen": "History day list: expanded day, gap row",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-backdate--light.png",
+   "viewport": "412x915",
+   "screen": "Backdate sheet (add to a past day)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/history-empty--light.png",
+   "viewport": "412x915",
+   "screen": "History empty state",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-account-signed-in--light.png",
+   "viewport": "412x915",
+   "screen": "Account pane (signed in, demo address)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-account-delete-confirm--light.png",
+   "viewport": "412x915",
+   "screen": "Two-tap destructive confirmation (Delete account)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/welcome--dark.png",
+   "viewport": "412x915",
+   "screen": "Welcome (first launch)",
+   "theme": "dark",
+   "accent": "azure"
+  },
+  {
+   "file": "screens/today--dark.png",
+   "viewport": "412x915",
+   "screen": "Today (goal ring, macros, chips, add form)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/today-full--dark.png",
+   "viewport": "412x915",
+   "screen": "Today (full scroll height)",
+   "theme": "dark",
+   "full": true
+  },
+  {
+   "file": "screens/today-scrolled--dark.png",
+   "viewport": "412x915",
+   "screen": "Today scrolled to entries; floating tab bar and scrim",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/state-field-focus--dark.png",
+   "screen": "Add form: field focus-within",
+   "theme": "dark",
+   "viewport": "element"
+  },
+  {
+   "file": "screens/state-add-error--dark.png",
+   "screen": "Add form: empty submit -> invalid field + error",
+   "theme": "dark",
+   "viewport": "element"
+  },
+  {
+   "file": "screens/state-add-macros--dark.png",
+   "screen": "Add form: + macros revealed",
+   "theme": "dark",
+   "viewport": "element"
+  },
+  {
+   "file": "screens/toast-confirm--dark.png",
+   "viewport": "412x915",
+   "screen": "Confirm toast after one-tap chip log (fly-to-total in flight)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/toast-undo--dark.png",
+   "viewport": "412x915",
+   "screen": "Undo toast after deleting an entry",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-edit-entry--dark.png",
+   "viewport": "412x915",
+   "screen": "Edit entry sheet",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-menu-pick--dark.png",
+   "viewport": "412x915",
+   "screen": "From the Menu picker sheet",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-weight--dark.png",
+   "viewport": "412x915",
+   "screen": "Weight sheet (single-field sheet)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-settings-top--dark.png",
+   "viewport": "412x915",
+   "screen": "Settings sheet (top)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-settings-middle--dark.png",
+   "viewport": "412x915",
+   "screen": "Settings sheet (middle: tracking switches + target grids)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-settings-bottom--dark.png",
+   "viewport": "412x915",
+   "screen": "Settings sheet (bottom: your data, account row, footer)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-account-signed-out--dark.png",
+   "viewport": "412x915",
+   "screen": "Account pane (signed out, drill-in)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-account-login--dark.png",
+   "viewport": "412x915",
+   "screen": "Account pane: log-in form",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/today-hero-page1-dots--dark.png",
+   "viewport": "412x915",
+   "screen": "Today hero with page dots (micros on)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/today-hero-page2--dark.png",
+   "viewport": "412x915",
+   "screen": "Today hero page 2: electrolytes + caffeine rows",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/today-no-goal--dark.png",
+   "viewport": "412x915",
+   "screen": "Today without a goal (free-standing total, ghost pill)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-goal--dark.png",
+   "viewport": "412x915",
+   "screen": "Goal sheet",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/today-over-goal--dark.png",
+   "viewport": "412x915",
+   "screen": "Today past the goal grace band (warn amber ring)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/today-empty--dark.png",
+   "viewport": "412x915",
+   "screen": "Today with nothing logged (empty state card)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/toast-streak--dark.png",
+   "viewport": "412x915",
+   "screen": "Streak toast + particle burst on first log of the day",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/state-topbar-greeting--dark.png",
+   "screen": "Top bar greeting phase (first ~3.8 s)",
+   "theme": "dark",
+   "viewport": "element"
+  },
+  {
+   "file": "screens/state-topbar-weekday--dark.png",
+   "screen": "Top bar resting weekday",
+   "theme": "dark",
+   "viewport": "element"
+  },
+  {
+   "file": "screens/menu--dark.png",
+   "viewport": "412x915",
+   "screen": "Menu tab (list card, pin + log actions)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-menu-item-new--dark.png",
+   "viewport": "412x915",
+   "screen": "New menu item sheet (category grid)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-menu-item-edit--dark.png",
+   "viewport": "412x915",
+   "screen": "Edit item sheet (selected category, destructive secondary)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-meal--dark.png",
+   "viewport": "412x915",
+   "screen": "New meal sheet (checklist picker, running total)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/menu-empty--dark.png",
+   "viewport": "412x915",
+   "screen": "Menu empty state",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/history--dark.png",
+   "viewport": "412x915",
+   "screen": "History (Insights card)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/state-chart-tap--dark.png",
+   "screen": "Bar chart with a tapped day (value label, others dimmed)",
+   "theme": "dark",
+   "viewport": "element"
+  },
+  {
+   "file": "screens/history-full--dark.png",
+   "viewport": "412x915",
+   "screen": "History (full scroll height)",
+   "theme": "dark",
+   "full": true
+  },
+  {
+   "file": "screens/history-days--dark.png",
+   "viewport": "412x915",
+   "screen": "History day list: expanded day, gap row",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-backdate--dark.png",
+   "viewport": "412x915",
+   "screen": "Backdate sheet (add to a past day)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/history-empty--dark.png",
+   "viewport": "412x915",
+   "screen": "History empty state",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-account-signed-in--dark.png",
+   "viewport": "412x915",
+   "screen": "Account pane (signed in, demo address)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/sheet-account-delete-confirm--dark.png",
+   "viewport": "412x915",
+   "screen": "Two-tap destructive confirmation (Delete account)",
+   "theme": "dark"
+  },
+  {
+   "file": "screens/today--light--emerald.png",
+   "viewport": "412x915",
+   "screen": "Today, emerald accent",
+   "theme": "light",
+   "accent": "emerald"
+  },
+  {
+   "file": "screens/sheet-settings-top--light--emerald.png",
+   "viewport": "412x915",
+   "screen": "Settings, emerald accent",
+   "theme": "light",
+   "accent": "emerald"
+  },
+  {
+   "file": "screens/today--dark--emerald.png",
+   "viewport": "412x915",
+   "screen": "Today, emerald accent",
+   "theme": "dark",
+   "accent": "emerald"
+  },
+  {
+   "file": "screens/sheet-settings-top--dark--emerald.png",
+   "viewport": "412x915",
+   "screen": "Settings, emerald accent",
+   "theme": "dark",
+   "accent": "emerald"
+  },
+  {
+   "file": "screens/today--light--blush.png",
+   "viewport": "412x915",
+   "screen": "Today, blush accent",
+   "theme": "light",
+   "accent": "blush"
+  },
+  {
+   "file": "screens/sheet-settings-top--light--blush.png",
+   "viewport": "412x915",
+   "screen": "Settings, blush accent",
+   "theme": "light",
+   "accent": "blush"
+  },
+  {
+   "file": "screens/today--dark--blush.png",
+   "viewport": "412x915",
+   "screen": "Today, blush accent",
+   "theme": "dark",
+   "accent": "blush"
+  },
+  {
+   "file": "screens/sheet-settings-top--dark--blush.png",
+   "viewport": "412x915",
+   "screen": "Settings, blush accent",
+   "theme": "dark",
+   "accent": "blush"
+  },
+  {
+   "file": "screens/welcome--light--375x667.png",
+   "viewport": "375x667",
+   "screen": "Welcome",
+   "theme": "light"
+  },
+  {
+   "file": "screens/today--light--375x667.png",
+   "viewport": "375x667",
+   "screen": "Today",
+   "theme": "light"
+  },
+  {
+   "file": "screens/menu--light--375x667.png",
+   "viewport": "375x667",
+   "screen": "Menu",
+   "theme": "light"
+  },
+  {
+   "file": "screens/history--light--375x667.png",
+   "viewport": "375x667",
+   "screen": "History",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-settings-top--light--375x667.png",
+   "viewport": "375x667",
+   "screen": "Settings sheet",
+   "theme": "light"
+  },
+  {
+   "file": "screens/welcome--light--320x568.png",
+   "viewport": "320x568",
+   "screen": "Welcome",
+   "theme": "light"
+  },
+  {
+   "file": "screens/today--light--320x568.png",
+   "viewport": "320x568",
+   "screen": "Today",
+   "theme": "light"
+  },
+  {
+   "file": "screens/menu--light--320x568.png",
+   "viewport": "320x568",
+   "screen": "Menu",
+   "theme": "light"
+  },
+  {
+   "file": "screens/history--light--320x568.png",
+   "viewport": "320x568",
+   "screen": "History",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-settings-top--light--320x568.png",
+   "viewport": "320x568",
+   "screen": "Settings sheet",
+   "theme": "light"
+  },
+  {
+   "file": "screens/welcome--light--430x932.png",
+   "viewport": "430x932",
+   "screen": "Welcome",
+   "theme": "light"
+  },
+  {
+   "file": "screens/today--light--430x932.png",
+   "viewport": "430x932",
+   "screen": "Today",
+   "theme": "light"
+  },
+  {
+   "file": "screens/menu--light--430x932.png",
+   "viewport": "430x932",
+   "screen": "Menu",
+   "theme": "light"
+  },
+  {
+   "file": "screens/history--light--430x932.png",
+   "viewport": "430x932",
+   "screen": "History",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-settings-top--light--430x932.png",
+   "viewport": "430x932",
+   "screen": "Settings sheet",
+   "theme": "light"
+  },
+  {
+   "file": "screens/today--light--1024x768.png",
+   "viewport": "1024x768",
+   "screen": "Today on a wide screen (content capped at 32.5rem)",
+   "theme": "light"
+  },
+  {
+   "file": "screens/sheet-settings--light--1024x768.png",
+   "viewport": "1024x768",
+   "screen": "Sheet as a centred card at >= 40rem",
+   "theme": "light"
+  }
+ ]
+}

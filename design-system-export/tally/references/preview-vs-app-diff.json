@@ -1,0 +1,26 @@
+{
+ "excludedCatalogueOverrides": [
+  {
+   "state": "today",
+   "sel": ".hero",
+   "prop": "padding",
+   "app": "32px 0px 22px",
+   "pv": "0px",
+   "ok": true,
+   "chrome": true
+  },
+  {
+   "state": "today",
+   "sel": ".chips",
+   "prop": "padding",
+   "app": "4px 22px",
+   "pv": "4px 0px",
+   "ok": true,
+   "chrome": true
+  }
+ ],
+ "comparedSelectors": 162,
+ "comparedValues": 1063,
+ "matching": 1063,
+ "mismatches": []
+}

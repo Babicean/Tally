@@ -1,0 +1,480 @@
+<div class="pv-wrap">
+  <header class="pv-header">
+    <p class="pv-kicker">Design system export · extracted from Tally v2.20.1 · commit 6125e3a</p>
+    <h1 class="history-title pv-title">Tally design system</h1>
+    <p class="sheet-sub pv-lede">Live catalogue of Tally's tokens and components. Everything below uses the exported <code>style.css</code> unchanged; only elements prefixed <code>pv-</code> belong to this catalogue, not to the system. Switch theme and accent to see every token mode. Sizes follow the same fluid root as the app (16 px at a 412 px-wide window, 16.7 px on desktop).</p>
+    <div class="pv-controls">
+      <div class="pv-control">
+        <p class="settings-label">Appearance</p>
+        <div class="seg" role="radiogroup" aria-label="Appearance" id="pv-theme">
+          <button class="seg-btn active" role="radio" aria-checked="true" data-theme-opt="system">System</button>
+          <button class="seg-btn" role="radio" aria-checked="false" data-theme-opt="light">Light</button>
+          <button class="seg-btn" role="radio" aria-checked="false" data-theme-opt="dark">Dark</button>
+        </div>
+      </div>
+      <div class="pv-control">
+        <p class="settings-label">Accent</p>
+        <div class="accent-row" role="radiogroup" aria-label="Accent color" id="pv-accent">
+          <button class="accent-btn active" role="radio" aria-checked="true" data-accent-opt="azure"><span class="accent-dot azure" aria-hidden="true"></span>Azure</button>
+          <button class="accent-btn" role="radio" aria-checked="false" data-accent-opt="emerald"><span class="accent-dot emerald" aria-hidden="true"></span>Emerald</button>
+          <button class="accent-btn" role="radio" aria-checked="false" data-accent-opt="blush"><span class="accent-dot blush" aria-hidden="true"></span>Blush</button>
+        </div>
+      </div>
+      <div class="pv-control">
+        <div class="settings-row">
+          <div class="settings-row-text">
+            <span class="settings-row-title">Show hit areas</span>
+            <span class="settings-row-sub">Outlines the invisible 44 px tap extensions.</span>
+          </div>
+          <button class="switch" role="switch" aria-checked="false" aria-label="Show hit areas" id="pv-hit-toggle"><span class="switch-knob"></span></button>
+        </div>
+      </div>
+    </div>
+    <nav class="pv-toc" aria-label="Sections">
+      <a href="#foundations">Foundations</a> · <a href="#buttons">Buttons</a> · <a href="#containers">Cards</a> · <a href="#chips">Chips &amp; badges</a> · <a href="#inputs">Inputs</a> · <a href="#selection">Selection</a> · <a href="#lists">Lists</a> · <a href="#navigation">Navigation</a> · <a href="#overlays">Sheets &amp; toasts</a> · <a href="#data">Data display</a> · <a href="#feedback">Feedback</a> · <a href="#screens">Screens</a>
+    </nav>
+  </header>
+
+  <!-- ================= FOUNDATIONS ================= -->
+  <section class="pv-section" id="foundations">
+    <h2 class="pv-h2">Foundations</h2>
+    <div class="pv-grid">
+      <figure class="pv-specimen pv-wide">
+        <div class="pv-swatches" id="pv-swatches"></div>
+        <figcaption class="pv-caption">Semantic colour tokens, live for the current theme and accent. Values resolve from <code>:root</code> (styles.css 10-159). Hover a swatch for its role.</figcaption>
+      </figure>
+      <figure class="pv-specimen pv-wide">
+        <div class="pv-type">
+          <div><span class="hero-total pv-type-num">1,290</span><code>display total · clamp(4.25rem,21vw,5.75rem)/700/-0.045em</code></div>
+          <div><span class="ring-total pv-type-num">1,290</span><code>ring total · clamp(2.75rem,13vw,3.5rem)/700/-0.04em</code></div>
+          <div><span class="micro-ratio-v">0.75</span><code>ratio value · 2.25rem/700</code></div>
+          <div><span class="history-title pv-reset">Page title</span><code>2.125rem/700/-0.03em</code></div>
+          <div><span class="welcome-title pv-reset">Headline that can balance</span><code>1.5625rem/700/1.2</code></div>
+          <div><span class="trend-avg">1,451<span class="unit">cal</span></span><code>metric · 1.5rem/700 + unit 0.875rem/500</code></div>
+          <div><span class="sheet-title">Sheet title</span><code>1.375rem/700/-0.01em</code></div>
+          <div><span class="empty-title">Empty-state title</span><code>1.0625rem/600</code></div>
+          <div><span class="entry-title" style="display:inline">List title</span> <span class="entry-cal">+520<span class="unit">cal</span></span><code>1rem/500 · value 1rem/600 + unit</code></div>
+          <div><span class="settings-row-title" style="display:inline">Label / control text</span><code>0.9375rem/600</code></div>
+          <div><span class="sheet-sub pv-reset">Secondary sentence in ink-2.</span><code>0.9375rem/400</code></div>
+          <div><span class="chip-label" style="display:inline;font-size:0.9075rem;font-weight:500">Chip label</span><code>0.9075rem/500 (one-off, AUDIT A6)</code></div>
+          <div><span class="hero-protein pv-reset">79 / 140 g</span><code>small strong · 0.875rem/600</code></div>
+          <div><span class="entry-time" style="display:inline">7:45 am · 14 g protein</span><code>meta · 0.8125rem/400</code></div>
+          <div><span class="section-label pv-reset">Section overline <span class="count">5</span></span><code>0.8125rem/600/0.08em upper</code></div>
+          <div><span class="hero-date">9 December</span><code>date · 0.1em</code></div>
+          <div><span class="wordmark pv-reset">Wednesday</span><code>wordmark · 0.14em ink-3</code></div>
+          <div><span class="tstat-l">caption label</span><code>0.75rem/400</code></div>
+          <div><span class="beta-chip">Beta</span><code>badge · 0.6875rem/700/0.04em</code></div>
+        </div>
+        <figcaption class="pv-caption">Type roles (DESIGN-SYSTEM §4.3), rendered with the real component classes. Inter Variable is embedded in this file.</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="pv-radii">
+          <div style="border-radius:999px">999px</div><div style="border-radius:50%">50%</div><div style="border-radius:1.5rem 1.5rem 0 0">1.5rem top</div><div style="border-radius:1.25rem">1.25rem</div><div style="border-radius:1.0625rem">1.0625rem</div><div style="border-radius:1rem">1rem</div><div style="border-radius:0.875rem">0.875rem</div><div style="border-radius:0.75rem">0.75rem</div><div style="border-radius:0.625rem">0.625rem</div><div style="border-radius:0.5625rem">0.5625rem</div>
+        </div>
+        <figcaption class="pv-caption">All 10 corner radii in use (11 declarations incl. full-round sheet on wide screens).</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="pv-shadows">
+          <div class="card pv-shadow-demo">--shadow-card</div>
+          <div class="pv-shadow-demo" style="background:var(--card);box-shadow:var(--shadow-float);border-radius:999px">--shadow-float</div>
+          <div class="pv-shadow-demo" style="background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,0.08);border-radius:0.625rem">segment</div>
+          <div class="pv-shadow-demo" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--hairline);border-radius:999px">hairline ring</div>
+        </div>
+        <figcaption class="pv-caption">Elevation. Dark mode adds a 1 px top light-catch inset.</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="pv-motion" id="pv-motion"></div>
+        <button class="data-btn primary" id="pv-motion-run">Play curves</button>
+        <figcaption class="pv-caption">Main easing curves at their real durations (UX-PATTERNS §1). Reduced motion disables them.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= BUTTONS ================= -->
+  <section class="pv-section" id="buttons">
+    <h2 class="pv-h2">Buttons</h2>
+    <div class="pv-grid">
+      <figure class="pv-specimen pv-card">
+        <div class="sheet-actions">
+          <button type="button" class="add-submit">Save changes</button>
+          <button type="button" class="sheet-secondary quiet">Cancel</button>
+          <button type="button" class="sheet-secondary" id="pv-twotap">Delete meal</button>
+          <button type="button" class="add-submit" disabled>Back up now (disabled)</button>
+        </div>
+        <figcaption class="pv-caption"><code>.sheet-actions .add-submit</code> primary · <code>.sheet-secondary.quiet</code> · <code>.sheet-secondary</code> destructive (two-tap) · disabled = opacity 0.6. styles.css 1535-1562, 1426-1436</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="pv-row">
+          <button type="button" class="add-submit" aria-label="Add entry"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3.5v11M3.5 9h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+          <button class="entry-repeat" aria-label="Log again"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <button class="entry-delete" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <button class="menu-log" aria-label="Log"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <button class="menu-pin pinned" aria-label="Unpin" aria-pressed="true" data-pv-pin><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.8l1.85 3.75 4.15.6-3 2.92.71 4.13L8 11.25l-3.71 1.95.71-4.13-3-2.92 4.15-.6L8 1.8z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
+          <span class="pv-relative"><button type="button" class="sheet-close" aria-label="Close" style="position:static"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></span>
+          <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+        <figcaption class="pv-caption">Round submit 2.875rem · tinted <code>.entry-repeat</code> 1.875rem · ghost <code>.entry-delete</code> 1.75rem · tinted <code>.menu-log</code> 2.125rem · toggle <code>.menu-pin</code> (tap) · <code>.sheet-close</code> 1.875rem · <code>.pw-toggle</code> 2.25rem</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="pv-row">
+          <div class="menu-head-actions"><button class="menu-add quiet">+ New meal</button><button class="menu-add">+ New item</button></div>
+        </div>
+        <div class="data-actions"><button class="data-btn primary">Export backup</button><button class="data-btn">Import</button></div>
+        <div class="pv-row" style="margin-top:0.875rem">
+          <button type="button" class="add-macros-toggle">+ macros</button>
+          <button type="button" class="insights-more" style="display:inline">and 6 more this week</button>
+          <button type="button" class="drill-back"><span aria-hidden="true">‹</span> Settings</button>
+        </div>
+        <button class="goal-pill ghost">Set a calorie target</button>
+        <figcaption class="pv-caption">Header pills <code>.menu-add</code> (2256-2270, 2693) · pill buttons <code>.data-btn</code> (2407-2424) · text links (1730, 3216) · back link (1280) · ghost info pill (488)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= CARDS ================= -->
+  <section class="pv-section" id="containers">
+    <h2 class="pv-h2">Cards and containers</h2>
+    <div class="pv-grid">
+      <figure class="pv-specimen">
+        <form class="card add-card" novalidate id="pv-addform">
+          <div class="add-fields">
+            <div class="field field-cal"><input inputmode="numeric" enterkeyhint="done" placeholder="500" aria-label="Calories"><span class="unit">cal</span></div>
+            <div class="field"><input maxlength="80" enterkeyhint="done" placeholder="Chicken wrap" aria-label="Description"></div>
+            <button type="submit" class="add-submit" aria-label="Add entry"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3.5v11M3.5 9h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+          </div>
+          <button type="button" class="add-macros-toggle" data-pv-reveal>+ macros</button>
+          <div class="add-macros" style="display:none">
+            <div class="field field-cal"><input inputmode="numeric" aria-label="Protein in grams (optional)"><span class="unit">g protein</span></div>
+            <div class="field field-cal"><input inputmode="numeric" aria-label="Fat in grams (optional)"><span class="unit">g fat</span></div>
+          </div>
+        </form>
+        <figcaption class="pv-caption">Form card <code>.card.add-card</code>. Submit empty to see the invalid shake + error; enter a number to fly it to the ring below.</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="card empty">
+          <svg class="empty-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true"><circle cx="26" cy="26" r="20" stroke="currentColor" stroke-width="2" opacity="0.5"/><circle cx="26" cy="26" r="9" stroke="currentColor" stroke-width="2"/></svg>
+          <p class="empty-title">Nothing logged yet</p>
+          <p class="empty-sub">Add your first entry to start today’s tally.</p>
+        </div>
+        <figcaption class="pv-caption">Empty state <code>.card.empty</code> (1945-1968)</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <section class="card trend-card weight-card" style="margin-top:0">
+          <div class="trend-head"><span class="trend-label">Weight</span><span class="trend-avg">76.7<span class="unit"> kg</span></span><button class="weight-pill ghost">Log weight</button></div>
+          <p class="trend-avg-caption">-1.7 kg since 21 Nov</p>
+          <svg class="trend-chart exline-chart" viewBox="0 0 320 100" role="img" aria-label="Line chart" id="pv-line"></svg>
+        </section>
+        <figcaption class="pv-caption">Metric card <code>.card.trend-card</code> with header row, caption and line chart (2655-2684)</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="card" style="padding:0.875rem">
+          <div class="meal-picker" id="pv-meal">
+            <button type="button" class="meal-option on" aria-pressed="true" data-cal="120"><span class="meal-check on" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6.4l2.7 2.7L10 3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="meal-option-name">Flat white</span><span class="meal-option-cal">120 cal</span></button>
+            <button type="button" class="meal-option" aria-pressed="false" data-cal="210"><span class="meal-check" aria-hidden="true"></span><span class="meal-option-name">Protein shake</span><span class="meal-option-cal">210 cal</span></button>
+            <button type="button" class="meal-option" aria-pressed="false" data-cal="380"><span class="meal-check" aria-hidden="true"></span><span class="meal-option-name">Oat porridge with berries</span><span class="meal-option-cal">380 cal</span></button>
+          </div>
+          <p class="meal-total" id="pv-meal-total">120 cal</p>
+        </div>
+        <figcaption class="pv-caption">A well inside a card: <code>.meal-picker</code> on <code>--bg</code>; checked rows rise to <code>--card</code> (2699-2763)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= CHIPS ================= -->
+  <section class="pv-section" id="chips">
+    <h2 class="pv-h2">Chips, pills and badges</h2>
+    <div class="pv-grid">
+      <figure class="pv-specimen pv-bleed">
+        <div class="chips">
+          <button class="chip chip-menu" aria-label="Add from Menu"><svg width="14" height="14" viewBox="0 0 17 17" fill="none" aria-hidden="true"><g fill="currentColor"><rect x="2.55" y="2" width="1" height="3.7" rx="0.5"/><rect x="4.5" y="2" width="1" height="3.7" rx="0.5"/><rect x="6.45" y="2" width="1" height="3.7" rx="0.5"/><path d="M2.55 5.2h4.9v.9c0 1.45-1.1 2.3-2.45 2.3S2.55 7.55 2.55 6.1z"/></g><path d="M5 7.9V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="12.4" cy="4.5" rx="1.8" ry="2.5" fill="currentColor"/><path d="M12.4 6.8V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
+          <button class="chip" data-pv-log="120"><span class="chip-plus" aria-hidden="true">+</span><span class="chip-label">Flat white</span><span class="chip-cal">120</span></button>
+          <button class="chip" data-pv-log="210"><span class="chip-plus" aria-hidden="true">+</span><span class="chip-label">Protein shake</span><span class="chip-cal">210</span></button>
+          <button class="chip" data-pv-log="380"><span class="chip-plus" aria-hidden="true">+</span><span class="chip-label">Oat porridge with berries</span><span class="chip-cal">380</span></button>
+          <button class="chip chip-ghost">log weight</button>
+        </div>
+        <figcaption class="pv-caption">Chip row <code>.chips</code> (full-bleed, scrolls) · door chip <code>.chip-menu</code> · habit chips (tap to log) · to-do <code>.chip-ghost</code>. styles.css 498-568</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="pv-row">
+          <button class="goal-pill">1,290 remaining</button>
+          <button class="weight-pill">76.7 kg</button>
+          <button class="weight-pill ghost">Log weight</button>
+        </div>
+        <div class="pv-row" style="margin-top:0.875rem">
+          <span class="entry-title" style="display:inline">Flat white<span class="entry-count">×2</span></span>
+          <span class="beta-chip">Beta</span>
+        </div>
+        <figcaption class="pv-caption">Info pills <code>.goal-pill</code>, <code>.weight-pill</code> (+ ghost) · badges <code>.entry-count</code>, <code>.beta-chip</code></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= INPUTS ================= -->
+  <section class="pv-section" id="inputs">
+    <h2 class="pv-h2">Inputs</h2>
+    <div class="pv-grid">
+      <figure class="pv-specimen pv-card">
+        <div class="field sheet-name"><input maxlength="60" placeholder="Usual breakfast" aria-label="Name"></div>
+        <div class="sheet-fields">
+          <div class="field field-cal"><input inputmode="numeric" value="545" aria-label="Calories"><span class="unit">cal</span></div>
+          <div class="field field-cal"><input inputmode="numeric" value="1100" aria-label="Potassium"><span class="unit">mg potassium</span></div>
+        </div>
+        <div class="field field-cal sheet-field" style="margin-top:0.5rem" id="pv-invalid-field"><input inputmode="decimal" placeholder="72.5" aria-label="Weight in kilograms"><span class="unit">kg</span></div>
+        <p class="add-error" role="alert" id="pv-invalid-error" hidden>Enter a weight in kilograms, like 72.5.</p>
+        <div class="pv-row" style="margin-top:0.625rem"><button class="data-btn" id="pv-invalid-btn">Show invalid state</button></div>
+        <figcaption class="pv-caption">Text field, numeric field + unit (long units push the number left), single-field width <code>.sheet-field</code> 12rem, invalid shake + halo + inline error. Focus a field for the focus-within ring. 1652-1757</figcaption>
+      </figure>
+      <figure class="pv-specimen pv-card">
+        <div class="field sheet-name">
+          <input type="password" autocomplete="off" placeholder="Password" aria-label="Password" id="pv-pw">
+          <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false" id="pv-pw-toggle"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3.5 8.5c1.6 1.9 3.9 3.25 6.5 3.25s4.9-1.35 6.5-3.25M10 12v2.25M5.4 11.2l-1.4 1.9M14.6 11.2l1.4 1.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="field sheet-name sheet-when">
+          <span class="when-display" aria-hidden="true" id="pv-when-label">Today · 6:05 pm</span>
+          <input class="when-input" type="datetime-local" aria-label="Logged at" id="pv-when">
+        </div>
+        <div class="acct-suggest" role="alert"><p>Did you mean <strong>you@gmail.com</strong>?</p><div class="suggest-actions"><button type="button" class="suggest-use">Yes, use that</button><button type="button" class="suggest-keep">Keep what I typed</button></div></div>
+        <figcaption class="pv-caption">Password field with eye toggle · styled date-time field (real input invisible on top) · inline email suggestion (1381-1461)</figcaption>
+      </figure>
+      <figure class="pv-specimen pv-card">
+        <div class="target-grid" aria-label="Targets" style="margin-top:0">
+          <label class="target-cell"><span class="target-label">protein target</span><div class="field field-cal"><input inputmode="numeric" value="140" aria-label="Daily protein target in grams"><span class="unit">g</span></div></label>
+          <label class="target-cell"><span class="target-label">fat target</span><div class="field field-cal"><input inputmode="numeric" value="70" aria-label="Daily fat target in grams"><span class="unit">g</span></div></label>
+          <label class="target-cell"><span class="target-label">sodium limit</span><div class="field field-cal"><input inputmode="numeric" value="2000" aria-label="Daily sodium limit in milligrams"><span class="unit">mg</span></div></label>
+          <label class="target-cell"><span class="target-label">potassium target</span><div class="field field-cal"><input inputmode="numeric" value="3800" aria-label="Daily potassium target in milligrams"><span class="unit">mg</span></div></label>
+          <p class="target-note">Blank for none.</p>
+        </div>
+        <figcaption class="pv-caption">Compact two-up field grid <code>.target-grid</code> (3390-3428)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= SELECTION ================= -->
+  <section class="pv-section" id="selection">
+    <h2 class="pv-h2">Selection controls</h2>
+    <div class="pv-grid">
+      <figure class="pv-specimen pv-card">
+        <div class="seg" role="radiogroup" aria-label="Demo three" data-pv-seg><button class="seg-btn active" role="radio" aria-checked="true">System</button><button class="seg-btn" role="radio" aria-checked="false">Light</button><button class="seg-btn" role="radio" aria-checked="false">Dark</button></div>
+        <div class="seg two" role="tablist" aria-label="Demo two" data-pv-seg><button class="seg-btn active" role="tab" aria-selected="true">Week</button><button class="seg-btn" role="tab" aria-selected="false">Month</button></div>
+        <figcaption class="pv-caption">Segmented control <code>.seg</code> / <code>.seg.two</code>: radios for settings, tabs for content (1024-1051)</figcaption>
+      </figure>
+      <figure class="pv-specimen pv-card">
+        <div class="settings-row"><div class="settings-row-text"><span class="settings-row-title">Track macros</span><span class="settings-row-sub">Protein and fat on entries and menu items.</span></div><button class="switch on" role="switch" aria-checked="true" aria-label="Track macros" data-pv-switch><span class="switch-knob"></span></button></div>
+        <div class="settings-row"><div class="settings-row-text"><span class="settings-row-title">Track weight</span><span class="settings-row-sub">Adds a weight card to the History tab.</span></div><button class="switch" role="switch" aria-checked="false" aria-label="Track weight" data-pv-switch><span class="switch-knob"></span></button></div>
+        <p class="settings-note">Tally wasn't allowed to read steps. <button class="settings-inline-btn">Open Health Connect</button></p>
+        <figcaption class="pv-caption">Settings rows with switches (1053-1123) and an under-row status note</figcaption>
+      </figure>
+      <figure class="pv-specimen pv-card">
+        <div class="cat-grid" role="radiogroup" aria-label="Category (optional)" id="pv-cat"></div>
+        <figcaption class="pv-caption">Option tile grid <code>.cat-grid</code> / <code>.cat-option</code>: tap to select, tap again to clear (980-1013). Glyphs from CategoryIcon.tsx</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= LISTS ================= -->
+  <section class="pv-section" id="lists">
+    <h2 class="pv-h2">List items and dividers</h2>
+    <div class="pv-grid">
+      <figure class="pv-specimen">
+        <h2 class="section-label" style="margin-top:0">Today’s entries <span class="count" id="pv-entry-count">3</span></h2>
+        <div class="card entry-list" id="pv-entries"></div>
+        <figcaption class="pv-caption">Entry rows <code>.entry-*</code>: ⊕ logs again (fly + toast), ✕ collapses the row (240 ms) and offers Undo (1780-1943)</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="card menu-list" style="margin-top:0" id="pv-menu"></div>
+        <figcaption class="pv-caption">Library rows <code>.menu-row</code>: icon tile, two-line text, pin toggle, tinted log action (2277-2387)</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="card history-days" style="margin-top:0" id="pv-days"></div>
+        <figcaption class="pv-caption">Expandable groups <code>.day-group</code> (tap a day) and a gap row <code>.day-gap</code> (2119-2245)</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="card" style="padding:1.25rem">
+          <h3 class="insights-sub" style="margin-top:0">Top foods</h3>
+          <ul class="insights-foods">
+            <li class="ifood"><span class="ifood-name">Flat white</span><span class="ifood-count">×6</span><span class="ifood-cal">720<span class="u"> cal</span></span></li>
+            <li class="ifood"><span class="ifood-name">Oat porridge with berries</span><span class="ifood-count">×4</span><span class="ifood-cal">1,520<span class="u"> cal</span></span></li>
+            <li class="ifood"><span class="ifood-name">Chicken salad wrap</span><span class="ifood-count">×3</span><span class="ifood-cal">1,560<span class="u"> cal</span></span></li>
+          </ul>
+          <h3 class="insights-sub">When you eat</h3>
+          <div class="insights-split">
+            <div class="isplit"><span class="isplit-label">Morning<span class="isplit-hours"> before 11 am</span></span><span class="isplit-bar" aria-hidden="true"><span class="isplit-fill" style="width:29%"></span></span><span class="isplit-cal">29%</span></div>
+            <div class="isplit"><span class="isplit-label">Afternoon<span class="isplit-hours"> 11 am to 4 pm</span></span><span class="isplit-bar" aria-hidden="true"><span class="isplit-fill" style="width:34%"></span></span><span class="isplit-cal">34%</span></div>
+            <div class="isplit"><span class="isplit-label">Evening<span class="isplit-hours"> after 4 pm</span></span><span class="isplit-bar" aria-hidden="true"><span class="isplit-fill" style="width:37%"></span></span><span class="isplit-cal">37%</span></div>
+          </div>
+        </div>
+        <figcaption class="pv-caption">Ranked list <code>.ifood</code> and split bars <code>.isplit</code> (3041-3141)</figcaption>
+      </figure>
+      <figure class="pv-specimen pv-card">
+        <div class="pv-picklist">
+          <button class="settings-row settings-link" type="button"><div class="settings-row-text"><span class="settings-row-title">Account</span><span class="settings-row-sub">Optional. Back up your data beyond this phone.</span></div><span class="settings-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3.1" stroke="currentColor" stroke-width="1.6"/><path d="M4.2 16.4c1-2.6 3.2-4 5.8-4s4.8 1.4 5.8 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="chevron" aria-hidden="true">›</span></button>
+          <div class="acct-card"><div class="acct-avatar" aria-hidden="true">Y</div><div class="acct-id"><span class="acct-email">you@example.com</span><span class="acct-since">Since 12 July 2026 · verified</span></div></div>
+          <p class="settings-foot">App v1.0 · your data stays on this device unless you turn on account sync.</p>
+        </div>
+        <figcaption class="pv-caption">Drill-in link row <code>.settings-link</code>, account card <code>.acct-*</code>, footer <code>.settings-foot</code></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= NAVIGATION ================= -->
+  <section class="pv-section" id="navigation">
+    <h2 class="pv-h2">Navigation</h2>
+    <div class="pv-grid">
+      <figure class="pv-specimen pv-static">
+        <div class="top-bar">
+          <span class="wordmark"><button class="wordmark-btn" id="pv-wordmark" aria-live="polite"><span class="topbar-label greeting" id="pv-topbar-label"></span></button></span>
+          <button class="settings-btn" id="pv-gear" aria-label="Settings"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+        </div>
+        <figcaption class="pv-caption">Top bar: greeting with a rising accent icon, then the weekday after 3.8 s; tap the label to spin it, tap the gear (232-312, 3430-3472)</figcaption>
+      </figure>
+      <figure class="pv-specimen pv-static">
+        <div class="pv-tabhost">
+        <div class="bottom-scrim" aria-hidden="true"></div>
+        <nav class="tabbar-wrap" aria-label="Screens">
+          <div class="tabbar">
+            <span class="tab-indicator" aria-hidden="true" id="pv-tab-indicator"></span>
+            <button class="tab active" aria-current="page" data-pv-tab="0"><svg class="tab-ring" width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="1.8" opacity="0.28"/><circle class="tab-ring-arc" id="pv-tabring-arc" cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="40.84" stroke-dashoffset="16.7" transform="rotate(-90 8.5 8.5)"/></svg>Today</button>
+            <button class="tab" data-pv-tab="1"><svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true"><g fill="currentColor"><rect x="2.55" y="2" width="1" height="3.7" rx="0.5"/><rect x="4.5" y="2" width="1" height="3.7" rx="0.5"/><rect x="6.45" y="2" width="1" height="3.7" rx="0.5"/><path d="M2.55 5.2h4.9v.9c0 1.45-1.1 2.3-2.45 2.3S2.55 7.55 2.55 6.1z"/></g><path d="M5 7.9V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="12.4" cy="4.5" rx="1.8" ry="2.5" fill="currentColor"/><path d="M12.4 6.8V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
+            <button class="tab" data-pv-tab="2"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M2.5 14.5v-4M8.5 14.5v-8M14.5 14.5V2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>History</button>
+          </div>
+        </nav>
+        </div>
+        <figcaption class="pv-caption">Floating frosted tab bar with sliding indicator and live ring icon (the ring follows the demo ring below); scrim behind it (2426-2517). Positioned statically here; fixed in apps.</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="hero" style="padding:0">
+          <div class="hero-track" id="pv-track">
+            <div class="hero-page"><div class="macro-row" style="margin-top:0">
+              <div class="macro-cell"><p class="hero-protein">79 / 140 g</p><span class="macro-label">protein</span><div class="protein-bar" role="img" aria-label="79 of 140 grams"><div class="protein-bar-fill" style="width:56%"></div></div></div>
+              <div class="macro-cell"><p class="hero-protein fat">43 / 70 g</p><span class="macro-label">fat</span><div class="protein-bar" role="img" aria-label="43 of 70 grams"><div class="protein-bar-fill fat" style="width:61%"></div></div></div>
+              <div class="macro-cell"><p class="hero-protein carbs">≈ 147 g</p><span class="macro-label">carbs</span></div>
+            </div></div>
+            <div class="hero-page hero-page-micros"><div class="micro-panel" aria-label="Second page">
+              <div class="micro-row"><span class="micro-label">sodium</span><span class="micro-value">910<span class="micro-target"> / 2,000</span><span class="micro-unit"> mg</span></span><div class="protein-bar micro-bar" role="img" aria-label="910 of 2000"><div class="protein-bar-fill limit" style="width:45%"></div></div></div>
+              <div class="micro-row"><span class="micro-label">caffeine</span><span class="micro-value over">450<span class="micro-target"> / 400</span><span class="micro-unit"> mg</span></span><div class="protein-bar micro-bar" role="img" aria-label="450 of 400"><div class="protein-bar-fill over" style="width:100%"></div></div></div>
+              <div class="micro-row"><span class="micro-label">calcium</span><span class="micro-value met">1,020<span class="micro-target"> / 1,000</span><span class="micro-unit"> mg</span></span><div class="protein-bar micro-bar" role="img" aria-label="1020 of 1000"><div class="protein-bar-fill" style="width:100%"></div></div></div>
+            </div></div>
+          </div>
+          <div class="hero-dots" role="tablist" aria-label="Pages"><button type="button" role="tab" aria-selected="true" aria-label="Page one" class="hero-dot active" data-pv-dot="0"></button><button type="button" role="tab" aria-selected="false" aria-label="Page two" class="hero-dot" data-pv-dot="1"></button></div>
+        </div>
+        <figcaption class="pv-caption">Scroll-snap carousel with pager dots (swipe or tap a dot): three-up stat row, then value/target rows with limit, over and met states (3227-3376)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= OVERLAYS ================= -->
+  <section class="pv-section" id="overlays">
+    <h2 class="pv-h2">Sheets and toasts</h2>
+    <div class="pv-grid">
+      <figure class="pv-specimen">
+        <div class="pv-row">
+          <button class="data-btn primary" data-pv-open="pv-sheet-form">Open form sheet</button>
+          <button class="data-btn" data-pv-open="pv-sheet-list">Open picker sheet</button>
+          <button class="data-btn" data-pv-open="pv-sheet-settings">Open settings sheet</button>
+        </div>
+        <figcaption class="pv-caption">Bottom sheet: drag the grabber/title down (96 px or a flick) to dismiss, pull up for rubber band, tap the backdrop, press Escape or ×. Centred card at ≥ 640 px. Behaviour ported from Sheet.tsx.</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <div class="pv-row">
+          <button class="data-btn primary" data-pv-toast="confirm">Confirm toast</button>
+          <button class="data-btn" data-pv-toast="undo">Undo toast</button>
+          <button class="data-btn" data-pv-toast="streak">Celebration toast</button>
+        </div>
+        <figcaption class="pv-caption">Toast pill above the tab bar: 1.6 s / 5 s (touch or hover holds it) / 2.6 s. Live region <code>role="status"</code>. 706-774; Toast.tsx; useToast.ts</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= DATA ================= -->
+  <section class="pv-section" id="data">
+    <h2 class="pv-h2">Progress, charts and statistics</h2>
+    <div class="pv-grid">
+      <figure class="pv-specimen">
+        <header class="hero hero-ring" style="padding:0">
+          <p class="hero-date">9 December</p>
+          <p class="streak-line"><svg width="11" height="11" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true"><path d="M7.5 0.8l1.7 4.9 4.9 1.8-4.9 1.8-1.7 4.9-1.7-4.9L.9 7.5l4.9-1.8L7.5.8z"/></svg>4 day streak<span class="steps-note"> <span class="steps-dot" aria-hidden="true">·</span> 4,210 steps</span></p>
+          <div class="ring" id="pv-ring">
+            <svg viewBox="0 0 240 240" role="img" aria-label="Progress ring"><g class="sparkles" id="pv-sparkles"></g><circle class="ring-track" cx="120" cy="120" r="116" stroke-width="8"/><circle class="ring-progress" id="pv-ring-progress" cx="120" cy="120" r="116" stroke-width="8" stroke-dasharray="728.85" stroke-dashoffset="728.85" transform="rotate(-90 120 120)"/></svg>
+            <div class="ring-inner"><button type="button" class="hero-flip" id="pv-flip" aria-label="Tap to switch units"><h1 id="hero-total" class="ring-total">0</h1><p class="ring-caption" id="pv-ring-caption">of 2,200 cal</p></button></div>
+          </div>
+        </header>
+        <label class="pv-range"><span class="tstat-l">Progress <b id="pv-range-v">59%</b> (amber past 102%)</span><input type="range" min="0" max="130" value="59" id="pv-range"></label>
+        <figcaption class="pv-caption">Hero progress ring: fill 700 ms, amber past the 2 % grace band, sparkles appear with progress, number counts up and pulses; tap the number to flip units (kJ) (376-438, 3155-3202)</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <header class="hero" style="padding:0"><button type="button" class="hero-flip"><h1 class="hero-total">1,290</h1><p class="hero-caption">calories today</p></button><button class="goal-pill ghost">Set a calorie target</button></header>
+        <figcaption class="pv-caption">Display number without a target + ghost invitation pill (344-374, 488)</figcaption>
+      </figure>
+      <figure class="pv-specimen">
+        <section class="card insights-card" style="margin-top:0">
+          <div class="trend-head"><p class="trend-label">Insights</p></div>
+          <p class="trend-avg">1,451<span class="unit">cal</span></p>
+          <p class="trend-avg-caption">daily average</p>
+          <svg class="trend-chart" viewBox="0 0 320 148" role="img" aria-label="Last 7 days" id="pv-bars"></svg>
+          <div class="trend-stats insights-stats">
+            <div class="tstat"><span class="tstat-v">6<span class="u">/7</span></span><span class="tstat-l">days logged</span></div>
+            <div class="tstat"><span class="tstat-v">+12<span class="u">%</span></span><span class="tstat-l">cal vs last week</span></div>
+            <div class="tstat"><span class="tstat-v">5</span><span class="tstat-l">days under goal</span></div>
+            <button type="button" class="tstat tstat-flippable" id="pv-macrostat"><span class="tstat-v">83<span class="u"> g</span></span><span class="tstat-l">protein / day</span></button>
+          </div>
+        </section>
+        <figcaption class="pv-caption">Insights card: metric, 7-bar chart (tap a bar), stat tiles; the last tile flips on tap (2020-2108, 3143-3209; TrendChart.tsx)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= FEEDBACK ================= -->
+  <section class="pv-section" id="feedback">
+    <h2 class="pv-h2">Feedback and delighters</h2>
+    <div class="pv-grid">
+      <figure class="pv-specimen">
+        <div class="pv-row">
+          <button class="data-btn primary" id="pv-fly">Fly +120 to the ring</button>
+          <button class="data-btn" id="pv-burst">Particle burst</button>
+        </div>
+        <figcaption class="pv-caption">Fly-to-total chip (720 ms lob into <code>#hero-total</code>) and the celebration burst, ported from fly.ts and burst.ts. Both are skipped under reduced motion. Design your own sibling delighters; these are Tally's.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= SCREENS ================= -->
+  <section class="pv-section" id="screens">
+    <h2 class="pv-h2">Reference screens</h2>
+    <p class="sheet-sub">Captured from the running app at 412×915 (DPR 2). Images load from <code>references/screens/</code> next to this file; the rest of this page works without them.</p>
+    <div class="pv-shots" id="pv-shots"></div>
+  </section>
+</div>
+
+<!-- Sheet templates -->
+<template id="pv-sheet-form">
+  <p class="sheet-sub">Tweak the details. Logged entries keep their values.</p>
+  <form novalidate>
+    <div class="field sheet-name"><input maxlength="60" value="Protein shake" aria-label="Item name"></div>
+    <div class="sheet-fields">
+      <div class="field field-cal"><input inputmode="numeric" value="210" aria-label="Calories"><span class="unit">cal</span></div>
+      <div class="field field-cal"><input inputmode="numeric" value="30" aria-label="Protein"><span class="unit">g protein</span></div>
+    </div>
+    <button type="button" class="add-macros-toggle">+ electrolytes</button>
+    <div class="cat-grid" role="radiogroup" aria-label="Category (optional)" data-pv-catgrid></div>
+    <div class="sheet-actions">
+      <button type="submit" class="add-submit">Save changes</button>
+      <button type="button" class="sheet-secondary">Remove from menu</button>
+    </div>
+  </form>
+</template>
+<template id="pv-sheet-list">
+  <p class="sheet-sub">One tap logs it to today.</p>
+  <div class="pick-list" data-pv-picklist></div>
+</template>
+<template id="pv-sheet-settings">
+  <p class="settings-label">Appearance</p>
+  <div class="seg" role="radiogroup" aria-label="Appearance" data-pv-seg><button class="seg-btn active" role="radio" aria-checked="true">System</button><button class="seg-btn" role="radio" aria-checked="false">Light</button><button class="seg-btn" role="radio" aria-checked="false">Dark</button></div>
+  <p class="settings-label">Advanced tracking</p>
+  <div class="settings-row"><div class="settings-row-text"><span class="settings-row-title">Track macros</span><span class="settings-row-sub">Protein and fat on entries and menu items.</span></div><button class="switch on" role="switch" aria-checked="true" aria-label="Track macros" data-pv-switch><span class="switch-knob"></span></button></div>
+  <div class="target-grid"><label class="target-cell"><span class="target-label">protein target</span><div class="field field-cal"><input inputmode="numeric" value="140" aria-label="Protein target"><span class="unit">g</span></div></label><label class="target-cell"><span class="target-label">fat target</span><div class="field field-cal"><input inputmode="numeric" value="70" aria-label="Fat target"><span class="unit">g</span></div></label><p class="target-note">Blank for none.</p></div>
+  <p class="settings-label">Your data</p>
+  <p class="data-sub">Everything stays on this device unless you sign in and back up.</p>
+  <div class="data-actions"><button class="data-btn primary">Export backup</button><button class="data-btn">Import</button></div>
+  <p class="settings-foot">App v1.0 · catalogue sample</p>
+</template>
+<div class="toast-wrap" role="status" aria-live="polite" id="pv-toast-wrap"></div>

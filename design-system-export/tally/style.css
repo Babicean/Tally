@@ -1,0 +1,3526 @@
+/* ===========================================================================
+   Tally design system: style.css
+   ---------------------------------------------------------------------------
+   Extracted verbatim from Babicean/Tally src/styles.css at commit
+   6125e3a9e941e861d790fec56e9b12f2a5ae6be6 (app v2.20.1). Every declaration below is byte-for-byte the
+   source declaration; the only changes are (1) these comments, and
+   (2) two rules removed because nothing in the app uses them:
+       .data-card        (source lines 2391-2393)
+       .welcome-leaving  (source lines 2787-2789)
+   Rules keep their ORIGINAL ORDER. Several selectors are declared twice
+   (see AUDIT.md) and the later declaration wins, so do not re-sort.
+
+   Class names are Tally's own, including some with nutrition-flavoured
+   names (.hero-protein, .macro-row, .micro-*). COMPONENTS.md maps each to
+   its generic role. Rename in your app if you like; keep the declarations.
+
+   Required alongside this file:
+     - Font: "Inter Variable" (weight axis 100-900). Tally loads it with
+       `import "@fontsource-variable/inter"` (v5.2.8). Without it the stack
+       falls back to the system UI font and metrics will differ.
+     - Viewport: <meta name="viewport" content="width=device-width,
+       initial-scale=1.0, maximum-scale=1.0, user-scalable=no,
+       viewport-fit=cover"> (viewport-fit=cover is what makes env() safe
+       areas non-zero on iOS).
+     - Theme switching: set data-theme="light|dark" on <html> to force a
+       theme (omit for system), data-accent="emerald|blush" for an accent
+       family (omit for azure). See tokens.json modes.
+   =========================================================================== */
+
+/* [source: src/styles.css lines 1-97] Foundations: tokens (light, Graphite dark, accent families). Keep every block and its order. */
+/* ---------------------------------------------------------------------------
+   Tally — design tokens
+   A calm, warm-neutral system. One accent, used sparingly.
+--------------------------------------------------------------------------- */
+
+/*
+ * Theme: "Azure" — cool porcelain surfaces, Inter type, vivid azure accent,
+ * reserved amber for the over-goal state. One accent, used sparingly.
+ */
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --card-press: #f8f9fb;
+  --ink: #1b1d22;
+  --ink-2: #6b6e76;
+  --ink-3: #a9acb4;
+  --accent: #2e6be6;
+  --accent-strong: #2559c9;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(46, 107, 230, 0.09);
+  /* Text-sized accent (links, small labels). Same as the accent unless a
+     family is too light to read small, like Honey's butter. */
+  --accent-text: var(--accent);
+  /* Quiet raised fill for secondary buttons on cards. The page bg works
+     in light; dark needs a lighter-than-card fill or buttons read as
+     recessed wells. */
+  --fill-quiet: var(--bg);
+  --danger: #c0453e;
+  --warn: #b5822f;
+  --hairline: rgba(27, 29, 34, 0.07);
+  --shadow-card:
+    0 1px 2px rgba(23, 26, 33, 0.03),
+    0 8px 28px rgba(23, 26, 33, 0.05);
+  --shadow-float:
+    0 2px 6px rgba(23, 26, 33, 0.06),
+    0 12px 40px rgba(23, 26, 33, 0.14);
+  --blur-bg: rgba(255, 255, 255, 0.72);
+  --focus-ring: rgba(46, 107, 230, 0.8);
+  /* Safe areas: Capacitor injects --safe-area-inset-* on Android 15's
+     edge-to-edge; browsers fall back to env(). */
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c0d10;
+    --card: #1e2126;
+    --card-press: #262a30;
+    --ink: #f4f5f7;
+    --ink-2: #a3a7b0;
+    --ink-3: #757983;
+    --accent: #5d8dff;
+    --accent-strong: #5d8dff;
+    --accent-ink: #0a1226;
+    --accent-soft: rgba(93, 141, 255, 0.16);
+    --danger: #d8655d;
+    --warn: #d9a54a;
+    --hairline: rgba(255, 255, 255, 0.09);
+    --shadow-card:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-float:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 14px 44px rgba(0, 0, 0, 0.65);
+    --blur-bg: rgba(20, 22, 26, 0.78);
+    --focus-ring: rgba(93, 141, 255, 0.8);
+    --fill-quiet: rgba(255, 255, 255, 0.07);
+  }
+}
+
+/* Manual override from Settings (keep in sync with the block above). */
+:root[data-theme="dark"] {
+    --bg: #0c0d10;
+    --card: #1e2126;
+    --card-press: #262a30;
+    --ink: #f4f5f7;
+    --ink-2: #a3a7b0;
+    --ink-3: #757983;
+    --accent: #5d8dff;
+    --accent-strong: #5d8dff;
+    --accent-ink: #0a1226;
+    --accent-soft: rgba(93, 141, 255, 0.16);
+    --danger: #d8655d;
+    --warn: #d9a54a;
+    --hairline: rgba(255, 255, 255, 0.09);
+    --shadow-card:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-float:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 14px 44px rgba(0, 0, 0, 0.65);
+    --blur-bg: rgba(20, 22, 26, 0.78);
+    --focus-ring: rgba(93, 141, 255, 0.8);
+    --fill-quiet: rgba(255, 255, 255, 0.07);
+}
+
+/* [source: src/styles.css lines 98-218] Foundations: accent families (Emerald, Blush) and the accent-picker dots. */
+/* ---- Emerald accent (Settings → Accent) ----------------------------------
+   Only the accent family changes; surfaces and inks stay put. The dark
+   variants must out-rank BOTH dark token blocks above, hence the doubled
+   selectors. */
+
+:root[data-accent="emerald"] {
+  --accent: #149e60;
+  --accent-strong: #16a563;
+  --accent-soft: rgba(20, 158, 96, 0.1);
+  --focus-ring: rgba(20, 158, 96, 0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-accent="emerald"]:not([data-theme="light"]) {
+    --accent: #27a468;
+    --accent-strong: #27a468;
+    --accent-ink: #06130c;
+    --accent-soft: rgba(39, 164, 104, 0.16);
+    --focus-ring: rgba(39, 164, 104, 0.8);
+  }
+}
+
+:root[data-theme="dark"][data-accent="emerald"] {
+  --accent: #27a468;
+  --accent-strong: #27a468;
+  --accent-ink: #06130c;
+  --accent-soft: rgba(39, 164, 104, 0.16);
+  --focus-ring: rgba(39, 164, 104, 0.45);
+}
+
+/* Blush: rose-tinted page, pink accent. Pastel lives on the background
+   only; cards stay white and ink stays dark. Dark mode keeps graphite
+   surfaces and just warms the accent. */
+
+:root[data-accent="blush"] {
+  --bg: #fdf2f6;
+  --accent: #f472b6;
+  --accent-strong: #ec4899;
+  --accent-text: #db2777;
+  --accent-soft: rgba(244, 114, 182, 0.12);
+  --focus-ring: rgba(236, 72, 153, 0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-accent="blush"]:not([data-theme="light"]) {
+    --bg: #0c0d10;
+    --accent: #f472b6;
+    --accent-strong: #f472b6;
+    --accent-ink: #24070f;
+    --accent-soft: rgba(244, 114, 182, 0.16);
+    --focus-ring: rgba(244, 114, 182, 0.8);
+  }
+}
+
+:root[data-theme="dark"][data-accent="blush"] {
+  --bg: #0c0d10;
+  --accent: #f472b6;
+  --accent-strong: #f472b6;
+  --accent-ink: #24070f;
+  --accent-soft: rgba(244, 114, 182, 0.16);
+  --focus-ring: rgba(244, 114, 182, 0.45);
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Fluid base unit: the whole rem-based UI is ONE proportional design,
+     anchored at 16px on a 412px-wide flagship (the reference device).
+     Every phone renders the same layout at width/412 scale — identical
+     ratios, spacing, and typography, just linearly sized. 3.8835vw =
+     16px at 412px. The floor keeps tiny phones readable; the ceiling
+     (16px at 430px-wide Pro-Max) stops tablets/desktop ballooning. */
+  font-size: clamp(13.5px, 3.8835vw, 16.7px);
+  /* No scrollbars anywhere; the overscroll stretch is the scroll signal.
+     The Android WebView scrollbar is disabled natively in MainActivity. */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* Outline, not box-shadow: components set their own card shadows, which
+   would silently override an equal-specificity shadow ring and leave
+   keyboard users with no focus indicator at all. */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* [source: src/styles.css lines 219-328] Layout: app column, top bar, settings button, wordmark, screen entrance. */
+/* ---- App shell ---------------------------------------------------------- */
+
+.app {
+  max-width: 32.5rem;
+  margin: 0 auto;
+  padding: var(--sat) 1.375rem calc(7.5rem + var(--sab));
+  /* One invisible pixel past the viewport keeps every tab scrollable, so
+     the native overscroll stretch works even when content fits — Today
+     and Menu bounce like History instead of feeling bolted down. */
+  min-height: calc(100vh + 1px); /* fallback for engines without dvh */
+  min-height: calc(100dvh + 1px);
+}
+
+.top-bar {
+  position: relative;
+}
+
+/* 2.75rem hit area (icon stays small) and secondary ink, not tertiary:
+   the only door to Settings shouldn't be the faintest thing on screen. */
+.settings-btn {
+  position: absolute;
+  right: -0.625rem;
+  top: 0.4375rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition:
+    color 140ms ease,
+    transform 300ms cubic-bezier(0.3, 0.9, 0.4, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.settings-btn:hover {
+  color: var(--ink);
+}
+
+.settings-btn:active {
+  transform: scale(0.92);
+}
+
+.settings-btn.spinning svg {
+  animation: gear-spin 560ms cubic-bezier(0.32, 0.72, 0.25, 1);
+}
+
+@keyframes gear-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+.wordmark {
+  display: block;
+  text-align: center;
+  padding: 1.125rem 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  user-select: none;
+}
+
+/* The name itself is a quiet button — tap it and it takes a spin. */
+.wordmark-btn {
+  display: inline-block;
+  padding: 0.375rem 0.625rem;
+  margin: -0.375rem -0.625rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wordmark-btn.spinning {
+  animation: wordmark-spin 760ms cubic-bezier(0.34, 0.72, 0.28, 1);
+}
+
+@keyframes wordmark-spin {
+  from {
+    transform: perspective(20rem) rotateY(0deg);
+  }
+  to {
+    transform: perspective(20rem) rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-btn.spinning {
+    animation: none;
+  }
+}
+
+.screen {
+  animation: screen-in 320ms cubic-bezier(0.25, 0.8, 0.35, 1) both;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* [source: src/styles.css lines 329-375] Hero numerals (date, display total, caption). Domain-neutral despite the name. */
+/* ---- Today: hero -------------------------------------------------------- */
+
+.hero {
+  text-align: center;
+  padding: 2rem 0 1.75rem;
+}
+
+.hero-date {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.hero-total {
+  margin-top: 0.375rem;
+  font-size: clamp(4.25rem, 21vw, 5.75rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.hero-total.pulse {
+  animation: total-pulse 480ms cubic-bezier(0.3, 0.9, 0.4, 1);
+}
+
+@keyframes total-pulse {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-caption {
+  margin-top: 0.125rem;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+
+/* [source: src/styles.css lines 376-497] Progress ring + thin progress bars + info pill. */
+/* ---- Goal ring ----------------------------------------------------------- */
+
+.hero-ring {
+  padding-bottom: 1.375rem;
+}
+
+.ring {
+  position: relative;
+  width: 13.5rem;
+  max-width: 64vw;
+  margin: 0.75rem auto 0;
+}
+
+.ring svg {
+  display: block;
+  width: 100%;
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--hairline);
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition:
+    stroke-dashoffset 700ms cubic-bezier(0.3, 0.8, 0.3, 1),
+    stroke 400ms ease;
+}
+
+.ring-progress.over {
+  stroke: var(--warn);
+}
+
+.ring-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-total {
+  font-size: clamp(2.75rem, 13vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.ring-total.pulse {
+  animation: total-pulse 480ms cubic-bezier(0.3, 0.9, 0.4, 1);
+}
+
+.ring-caption {
+  margin-top: 0.125rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.hero-protein {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin bar under the protein line; fills toward the target in the
+   accent color, capped at full — protein over target is a win, not a
+   warning. */
+.protein-bar {
+  width: 7.5rem;
+  height: 0.1875rem;
+  margin: 0.4375rem auto 0;
+  border-radius: 999px;
+  background: var(--hairline);
+  overflow: hidden;
+}
+
+.protein-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 900ms cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+.goal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.875rem;
+  padding: 0.4375rem 0.9375rem;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition:
+    transform 140ms ease,
+    color 140ms ease;
+}
+
+.goal-pill:active {
+  transform: scale(0.96);
+}
+
+.goal-pill.ghost {
+  background: none;
+  box-shadow: none;
+  color: var(--ink-3);
+}
+
+.goal-pill.ghost:hover {
+  color: var(--ink-2);
+}
+
+/* [source: src/styles.css lines 498-569] Chip row and chip variants. */
+/* ---- Quick-add chips ------------------------------------------------------ */
+
+.chips {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -1.375rem 0.75rem;
+  padding: 0.25rem 1.375rem;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5625rem 0.9375rem;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  font-size: 0.9075rem;
+  font-weight: 500;
+  transition: transform 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip:active {
+  transform: scale(0.94);
+}
+
+/* Long pinned names must not swallow the whole row — the cal count still
+   identifies the item once the label ellipsizes. */
+.chip-label {
+  display: block;
+  max-width: 9.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-plus {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.chip-cal {
+  color: var(--ink-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Leading chip that opens the saved-staples picker. Accent-tinted so it
+   reads as a door, not another habit pill. */
+.chip-menu {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* Trailing weigh-in nudge: hollow so it reads as a to-do, not a habit;
+   it disappears once today's weigh-in exists. */
+.chip-ghost {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+/* [source: src/styles.css lines 570-603] Picker list rows inside a sheet. */
+/* ---- From-the-Menu picker (Today) ---------------------------------------- */
+
+.pick-list {
+  margin-top: 0.25rem;
+  max-height: 55vh; /* fallback */
+  max-height: 55dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.pick-list::-webkit-scrollbar {
+  display: none;
+}
+
+.pick-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6875rem 0.375rem 0.6875rem 0.25rem;
+  text-align: left;
+  transition: background-color 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pick-row:active {
+  background: var(--card-press);
+}
+
+.pick-row + .pick-row {
+  border-top: 1px solid var(--hairline);
+}
+
+/* [source: src/styles.css lines 604-657] Status line under the hero date (accent text + quiet secondary). */
+/* ---- Streak ----------------------------------------------------------------- */
+
+.streak-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  animation: streak-in 400ms cubic-bezier(0.34, 1.3, 0.5, 1) both;
+}
+
+/* The phone's step count rides the streak line in grey; the dot
+   separates it from the streak when both are present. */
+.streak-line .steps-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.streak-line .steps-dot {
+  color: var(--ink-3);
+}
+
+@keyframes streak-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.burst-p {
+  position: fixed;
+  z-index: 55;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ember-p {
+  position: fixed;
+  z-index: 55;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+}
+
+/* [source: src/styles.css lines 658-688] Delighter support: sparkles inside the ring. */
+/* ---- Ambient ring sparkles -------------------------------------------------- */
+
+.sparkle {
+  animation:
+    sparkle-in 420ms cubic-bezier(0.34, 1.4, 0.5, 1) both,
+    sparkle-twinkle var(--tw-dur, 3s) ease-in-out var(--tw-delay, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes sparkle-in {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* [source: src/styles.css lines 689-705] Delighter support: the fly-to-total chip (driven by fly.ts). */
+/* ---- Flying calorie chip --------------------------------------------------- */
+
+.fly-cal {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  padding: 0.25rem 0.6875rem;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-float);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+  transform: translate(-50%, -50%);
+}
+
+/* [source: src/styles.css lines 706-775] Toast pill and variants. */
+/* ---- Toast ----------------------------------------------------------------- */
+
+.toast-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(6.25rem + var(--sab));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.toast {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-float);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  animation: toast-in 380ms cubic-bezier(0.34, 1.4, 0.5, 1) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.toast-check {
+  color: var(--accent-text);
+}
+
+.toast-streak {
+  color: var(--accent-text);
+  box-shadow:
+    var(--shadow-float),
+    inset 0 0 0 1.5px var(--accent-soft);
+}
+
+.toast-spark {
+  animation: spark-spin 600ms cubic-bezier(0.3, 0.9, 0.4, 1) both;
+}
+
+@keyframes spark-spin {
+  from {
+    transform: rotate(-90deg) scale(0.4);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.toast-action {
+  margin-left: 0.25rem;
+  padding: 0.125rem 0.25rem;
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+/* [source: src/styles.css lines 776-1226] Bottom sheet primitive, sheet forms, settings controls (segmented, switch, accent picker). */
+/* ---- Sheets ----------------------------------------------------------------- */
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 15, 17, 0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: backdrop-in 220ms ease both;
+}
+
+.sheet-backdrop.closing,
+.sheet.closing {
+  /* The close animation runs 200ms; a second tap must not reach the
+     still-mounted form and double-submit. */
+  pointer-events: none;
+}
+
+.sheet-backdrop.closing {
+  animation: backdrop-out 200ms ease both;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  max-width: 32.5rem;
+  /* Never taller than the screen: outsized content (large system font
+     scale, long menus) scrolls inside .sheet-body while the grabber and
+     a slice of backdrop stay reachable — a sheet must never trap. */
+  max-height: calc(100vh - 3rem); /* fallback */
+  max-height: calc(100dvh - 3rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-radius: 1.5rem 1.5rem 0 0;
+  padding: 0.75rem 1.375rem calc(1.75rem + var(--sab));
+  box-shadow: var(--shadow-float);
+  animation: sheet-up 320ms cubic-bezier(0.3, 0.9, 0.35, 1) both;
+}
+
+.sheet-handle {
+  flex: none;
+}
+
+.sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  /* Bleed to the sheet's edges so focus rings aren't clipped, while the
+     content keeps the sheet's own gutters. */
+  margin: 0 -1.375rem;
+  padding: 0 1.375rem;
+}
+
+.sheet-body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bleed below the bottom edge: pulling the sheet up reveals this instead
+   of a gap, so the pull reads as a stretch, not a float. */
+.sheet::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 3.5rem;
+  background: var(--card);
+}
+
+/* Once a drag has happened, the finger (not the keyframe) owns the
+   transform; releasing springs back via the transition. */
+.sheet.dragged {
+  animation: none;
+  transition: transform 300ms cubic-bezier(0.3, 0.9, 0.35, 1);
+}
+
+.sheet.dragging {
+  transition: none;
+}
+
+.sheet.closing {
+  animation: sheet-down 200ms ease-in both;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes sheet-down {
+  from {
+    /* Dismissed mid-drag? Continue from wherever the finger left off. */
+    transform: translateY(var(--drag-y, 0px));
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* Generous edge-to-edge drag target around the grabber and title. */
+.sheet-handle {
+  margin: -0.75rem -1.375rem 0;
+  padding: 0.75rem 1.375rem 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sheet-handle:active {
+  cursor: grabbing;
+}
+
+.sheet-grabber {
+  width: 2.25rem;
+  height: 0.3125rem;
+  border-radius: 999px;
+  background: var(--hairline);
+  margin: 0 auto 1.125rem;
+}
+
+.sheet-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Visible dismiss: backdrop taps and swipes stay, but screen-reader and
+   keyboard users need a labeled way out too. */
+.sheet-close {
+  position: absolute;
+  top: 1.125rem;
+  right: 1.125rem;
+  width: 1.875rem;
+  height: 1.875rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fill-quiet);
+  color: var(--ink-2);
+  transition: transform 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sheet-close:active {
+  transform: scale(0.9);
+}
+
+.sheet-sub {
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.sheet form {
+  margin-top: 1.125rem;
+}
+
+.sheet-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.sheet-name {
+  margin-bottom: 0.5rem;
+}
+
+.sheet-field {
+  max-width: 12rem;
+}
+
+.sheet .field {
+  background: var(--bg);
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.cat-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.625rem 0.25rem 0.5rem;
+  border-radius: 0.75rem;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition:
+    color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cat-option:active {
+  transform: scale(0.95);
+}
+
+.cat-option.selected {
+  color: var(--accent-text);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  background: var(--accent-soft);
+}
+
+.settings-label {
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  margin-top: 0.625rem;
+  padding: 0.25rem;
+  border-radius: 0.875rem;
+  background: var(--bg);
+}
+
+.seg-btn {
+  padding: 0.5625rem 0;
+  border-radius: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.seg-btn.active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 0.125rem 0;
+}
+
+.settings-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-row-title {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.settings-row-sub {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  margin-top: 0.0625rem;
+}
+
+/* Status under a switch (steps access): quiet, no card. */
+.settings-note {
+  margin: 0.375rem 0 0;
+  padding: 0 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.settings-inline-btn {
+  padding: 0;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: none;
+}
+
+.switch {
+  flex: none;
+  width: 2.875rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--hairline);
+  position: relative;
+  transition: background-color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.switch.on {
+  background: var(--accent);
+}
+
+.switch-knob {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 200ms cubic-bezier(0.3, 0.9, 0.4, 1);
+}
+
+.switch.on .switch-knob {
+  transform: translateX(1.125rem);
+}
+
+.settings-target {
+  flex: none;
+  width: 6.25rem;
+}
+
+/* The calorie target holds four digits plus its unit. */
+.settings-goal {
+  width: 7.5rem;
+}
+
+/* "Your data" block inside Settings. */
+.pane .data-sub {
+  margin-top: 0.625rem;
+}
+
+.data-note {
+  margin-top: 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.accent-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  margin-top: 0.625rem;
+  padding: 0.25rem;
+  border-radius: 0.875rem;
+  background: var(--bg);
+}
+
+.accent-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5625rem 0;
+  border-radius: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.accent-btn.active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.accent-dot {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+}
+
+.accent-dot.azure {
+  background: #2e6be6;
+}
+
+.accent-dot.emerald {
+  background: #149e60;
+}
+
+.accent-dot.blush {
+  background: #f472b6;
+}
+
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .accent-dot.azure {
+    background: #5d8dff;
+  }
+
+  :root:not([data-theme="light"]) .accent-dot.emerald {
+    background: #27a468;
+  }
+
+  :root:not([data-theme="light"]) .accent-dot.blush {
+    background: #f472b6;
+  }
+
+}
+
+:root[data-theme="dark"] .accent-dot.azure {
+  background: #5d8dff;
+}
+
+:root[data-theme="dark"] .accent-dot.emerald {
+  background: #27a468;
+}
+
+:root[data-theme="dark"] .accent-dot.blush {
+  background: #f472b6;
+}
+
+
+/* [source: src/styles.css lines 1227-1486] Drill-in panes, account card, badges, password toggle, quiet buttons. */
+/* ---- Settings drill-in (Account) ---------------------------------------- */
+
+@keyframes pane-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pane-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pane-enter {
+  animation: pane-in-right 260ms cubic-bezier(0.3, 0.9, 0.35, 1) both;
+}
+
+.pane-enter-back {
+  animation: pane-in-left 260ms cubic-bezier(0.3, 0.9, 0.35, 1) both;
+}
+
+.settings-link {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 0.75rem;
+  transition: background-color 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.settings-link:active {
+  background: var(--card-press);
+}
+
+.chevron {
+  flex: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--ink-3);
+  transform: translateY(-1px);
+}
+
+.drill-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  margin: -0.25rem 0 0.375rem -0.125rem;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.drill-back span {
+  font-size: 1.375rem;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.acct-card {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.375rem 0.125rem 0.5rem;
+}
+
+.acct-avatar {
+  flex: none;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.acct-id {
+  min-width: 0;
+}
+
+.acct-email {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.acct-since {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  margin-top: 0.0625rem;
+}
+
+.beta-chip {
+  flex: none;
+  display: inline-block;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.acct-note {
+  margin-top: 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.acct-note .beta-chip {
+  margin-right: 0.375rem;
+  vertical-align: 1px;
+}
+
+/* Trails the row text so titles stay flush with the rows above. */
+.settings-icon {
+  flex: none;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--ink-2);
+  margin-right: -0.25rem;
+}
+
+.settings-icon.avatar {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.pw-toggle {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-right: 0.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-3);
+  transition: color 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pw-toggle:hover,
+.pw-toggle[aria-pressed="true"] {
+  color: var(--ink-2);
+}
+
+.acct-suggest {
+  margin: 0.625rem 0.25rem 0;
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
+.acct-suggest strong {
+  font-weight: 600;
+}
+
+.suggest-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.375rem;
+}
+
+.suggest-use {
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.suggest-keep {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.sheet-secondary.quiet {
+  color: var(--ink-2);
+}
+
+.sheet-secondary.quiet:hover {
+  background: var(--card-press);
+}
+
+.sheet-actions .add-submit:disabled {
+  opacity: 0.6;
+}
+
+.settings-target input {
+  padding-right: 2rem;
+}
+
+.sheet-when {
+  margin-top: 0.5rem;
+}
+
+/* The visible, app-formatted date ("Today · 5:49 PM"); the real
+   datetime input sits invisibly on top so a tap still opens the
+   system picker but the system styling never shows. */
+.when-display {
+  padding: 0.8125rem 1rem;
+  font-size: max(1.0625rem, 16px);
+}
+
+.sheet-when .when-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  color-scheme: inherit;
+}
+
+.backdate-btn {
+  display: block;
+  width: calc(100% - 2.25rem);
+  margin: 0.25rem 1.125rem 1rem;
+  padding: 0.5625rem;
+  border-radius: 0.75rem;
+  border: 1px dashed var(--hairline);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
+}
+
+.backdate-btn:hover {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+.hero-protein.met {
+  color: var(--accent-text);
+}
+
+/* [source: src/styles.css lines 1487-1611] Three-up stat row under the hero; settings footer; sheet actions; wide-screen sheet. */
+/* ---- v2.16: macro row -----------------------------------------------------
+   Protein | fat | carbs side by side under the ring. Value on top, a quiet
+   label, and the thin target bar for the two macros that have targets.
+   Carbs are derived (shown with ≈) and have no bar. */
+.macro-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.375rem;
+  margin-top: 0.875rem;
+}
+
+.macro-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 5.25rem;
+}
+
+.macro-cell .hero-protein,
+.macro-cell .hero-protein.fat {
+  margin-top: 0;
+}
+
+.macro-label {
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.macro-cell .protein-bar {
+  width: 100%;
+  max-width: 5.25rem;
+  margin: 0.4375rem 0 0;
+}
+
+.hero-protein.carbs {
+  color: var(--ink-2);
+}
+
+.settings-foot {
+  margin-top: 1.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-top: 1rem;
+}
+
+.sheet-actions .add-submit {
+  width: 100%;
+  height: auto;
+  border-radius: 0.875rem;
+  padding: 0.875rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.sheet-secondary {
+  padding: 0.75rem;
+  border-radius: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--danger);
+  transition: background-color 140ms ease;
+}
+
+.sheet-secondary:hover {
+  background: rgba(192, 69, 62, 0.08);
+}
+
+@media (min-width: 40rem) {
+  .sheet-backdrop {
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  .sheet {
+    max-width: 26rem;
+    border-radius: 1.5rem;
+    padding-bottom: 1.75rem;
+    animation: sheet-pop 280ms cubic-bezier(0.3, 1.1, 0.4, 1) both;
+  }
+
+  .sheet.closing {
+    animation: sheet-fade 180ms ease-in both;
+  }
+
+  .sheet-grabber {
+    display: none;
+  }
+
+  /* Centered card: no bottom edge to stretch, so no bleed. */
+  .sheet::after {
+    display: none;
+  }
+
+  @keyframes sheet-pop {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes sheet-fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+}
+
+/* [source: src/styles.css lines 1612-1638] Card surface and section label. */
+/* ---- Cards -------------------------------------------------------------- */
+
+.card {
+  background: var(--card);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.section-label {
+  margin: 2rem 0.25rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.section-label .count {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-3);
+}
+
+/* [source: src/styles.css lines 1639-1779] Inline add form: fields, numeric field + unit, invalid shake, reveal link, round submit. */
+/* ---- Add form ----------------------------------------------------------- */
+
+.add-card {
+  padding: 0.875rem;
+}
+
+.add-fields {
+  display: grid;
+  grid-template-columns: 6.75rem 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border-radius: 0.875rem;
+  transition: box-shadow 160ms ease;
+}
+
+.field:focus-within {
+  /* Fallback first: color-mix needs iOS 16.2+/modern engines. */
+  box-shadow: inset 0 0 0 1.5px var(--focus-ring);
+  box-shadow: inset 0 0 0 1.5px
+    color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* The container shows focus; the input inside must not double-ring. */
+.field input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.8125rem 1rem;
+  background: none;
+  border: none;
+  outline: none;
+  /* Never below 16px: iOS auto-zooms the page on focus under that. */
+  font-size: max(1.0625rem, 16px);
+}
+
+.field input::placeholder {
+  color: var(--ink-3);
+}
+
+.field-cal input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding-right: 0.5rem;
+  text-align: right;
+}
+
+/* The unit sits in the row after the input rather than floating over
+   it, so a long unit ("mg potassium") pushes the number left instead of
+   colliding with it. Short units land exactly where they always did. */
+.field-cal .unit {
+  flex: none;
+  padding-right: 1rem;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.field.invalid {
+  animation: shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  box-shadow: 0 0 0 3px rgba(192, 69, 62, 0.28);
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  30%,
+  70% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+/* Optional macro fields behind a quiet toggle: the 1-tap add stays
+   1-tap; macros are one reveal away when tracked. */
+.add-macros-toggle {
+  position: relative;
+  margin-top: 0.625rem;
+  padding: 0.25rem 0.125rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.add-macros-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -0.375rem 0;
+}
+
+.add-macros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.add-error {
+  margin: 0.625rem 0.25rem 0;
+  font-size: 0.875rem;
+  color: var(--danger);
+}
+
+.add-submit {
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-strong);
+  color: var(--accent-ink);
+  transition:
+    transform 140ms ease,
+    filter 140ms ease;
+}
+
+.add-submit:hover {
+  filter: brightness(1.05);
+}
+
+.add-submit:active {
+  transform: scale(0.98);
+}
+
+/* [source: src/styles.css lines 1780-1944] List rows with enter/leave animation, inline actions, count badge. */
+/* ---- Entry list --------------------------------------------------------- */
+
+.entry-list {
+  overflow: hidden;
+}
+
+.entry-shell {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 200ms ease;
+}
+
+.entry-shell.leaving {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.entry-shell.entering {
+  animation: entry-in 300ms cubic-bezier(0.25, 0.8, 0.35, 1) both;
+}
+
+@keyframes entry-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.entry-clip {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  padding-right: 0.75rem;
+  transition: background-color 140ms ease;
+}
+
+@media (hover: hover) {
+  .entry-row:hover {
+    background: var(--card-press);
+  }
+}
+
+.entry-row:active,
+.menu-row:active,
+.day-group:active {
+  background: var(--card-press);
+}
+
+.entry-shell + .entry-shell .entry-row {
+  border-top: 1px solid var(--hairline);
+}
+
+.entry-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.9375rem 0.375rem 0.9375rem 1.125rem;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.entry-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.entry-time {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  margin-top: 0.0625rem;
+}
+
+.entry-count {
+  display: inline-block;
+  margin-left: 0.4375rem;
+  padding: 0.0625rem 0.4375rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 0.0625rem;
+}
+
+.entry-repeat {
+  flex: none;
+  width: 1.875rem;
+  height: 1.875rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  /* Breathing room before the ✕ — they mean opposite things. */
+  margin-right: 0.375rem;
+  transition:
+    transform 140ms ease,
+    filter 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.entry-repeat:active {
+  transform: scale(0.85);
+}
+
+.entry-cal {
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.entry-cal .unit {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-left: 0.1875rem;
+}
+
+.entry-delete {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-3);
+  transition:
+    color 140ms ease,
+    background-color 140ms ease,
+    transform 140ms ease;
+}
+
+.entry-delete:hover {
+  color: var(--danger);
+  background: rgba(192, 69, 62, 0.1);
+}
+
+.entry-delete:active {
+  transform: scale(0.9);
+}
+
+/* [source: src/styles.css lines 1945-1969] Empty state card. */
+/* ---- Empty states ------------------------------------------------------- */
+
+.empty {
+  text-align: center;
+  padding: 3rem 1.5rem 3.25rem;
+}
+
+.empty-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0 auto 1rem;
+  color: var(--ink-3);
+}
+
+.empty-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.empty-sub {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+/* [source: src/styles.css lines 1970-2246] Page title, metric card, bar chart, stat tiles, expandable day list, gap rows. */
+/* ---- History ------------------------------------------------------------ */
+
+.history-title {
+  font-size: 2.125rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  padding: 2.25rem 0.25rem 0;
+}
+
+.trend-card {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+.trend-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.trend-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.trend-avg {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend-avg .unit {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: 0;
+  margin-left: 0.25rem;
+}
+
+.trend-avg-caption {
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  margin-top: -0.125rem;
+}
+
+.trend-chart {
+  margin-top: 1rem;
+  width: 100%;
+  display: block;
+}
+
+.trend-chart .bar {
+  fill: var(--accent);
+  transition: opacity 140ms ease;
+}
+
+.trend-chart .bar.dim {
+  opacity: 0.4;
+}
+
+.trend-chart .bar-hit {
+  fill: transparent;
+}
+
+.trend-chart .stub {
+  fill: var(--hairline);
+}
+
+.trend-chart .baseline {
+  stroke: var(--hairline);
+  stroke-width: 1;
+}
+
+.trend-chart .avg-line {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.7;
+}
+
+.trend-chart .axis-label {
+  font-size: 11px;
+  fill: var(--ink-2);
+  text-anchor: middle;
+  font-family: inherit;
+}
+
+.trend-chart .axis-label.today {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+.trend-chart .tip-value {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ink);
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+  font-family: inherit;
+}
+
+.trend-stats {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.tstat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.0625rem;
+}
+
+.tstat-v {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.tstat-v .u {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.tstat-l {
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+.history-days {
+  margin-top: 1.25rem;
+  overflow: hidden;
+}
+
+.history-empty {
+  margin-top: 1.25rem;
+}
+
+.day-group + .day-group {
+  border-top: 1px solid var(--hairline);
+}
+
+.day-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem;
+  text-align: left;
+  transition: background-color 140ms ease;
+}
+
+.day-toggle:active {
+  background: var(--card-press);
+}
+
+.day-label {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.day-total {
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-total .unit {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-left: 0.1875rem;
+}
+
+.day-chevron {
+  flex: none;
+  color: var(--ink-3);
+  transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.day-group.open .day-chevron {
+  transform: rotate(90deg);
+}
+
+.day-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.day-group.open .day-detail {
+  grid-template-rows: 1fr;
+}
+
+.day-detail-clip {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.day-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5625rem 1.125rem;
+}
+
+.day-entry:first-child {
+  padding-top: 0.125rem;
+}
+
+.day-entry:last-child {
+  padding-bottom: 1rem;
+}
+
+.day-entry-time {
+  flex: none;
+  width: 4.25rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.day-entry-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day-entry-cal {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-entry-cal .unit {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-left: 0.1875rem;
+}
+
+/* Gap days: a hole in the log, dimmed, one tap to backdate. */
+.day-gap .day-label {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.day-gap-note {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.day-gap-add {
+  flex: none;
+  width: 0.75rem;
+  text-align: center;
+  color: var(--accent-text);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* [source: src/styles.css lines 2247-2388] Header pill buttons, list rows with icon tile, pin and log actions. */
+/* ---- Menu screen ---------------------------------------------------------- */
+
+.menu-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-add {
+  flex: none;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  transition: transform 140ms ease;
+}
+
+.menu-add:active {
+  transform: scale(0.96);
+}
+
+.menu-list {
+  margin-top: 1.25rem;
+  overflow: hidden;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem 0 0;
+  transition: background-color 140ms ease;
+}
+
+@media (hover: hover) {
+  .menu-row:hover {
+    background: var(--card-press);
+  }
+}
+
+.menu-row + .menu-row {
+  border-top: 1px solid var(--hairline);
+}
+
+.menu-pin {
+  flex: none;
+  width: 2.125rem;
+  height: 2.125rem;
+  margin-right: 0.125rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-3);
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-pin.pinned {
+  color: var(--accent-text);
+}
+
+.menu-pin:active {
+  transform: scale(0.85);
+}
+
+.menu-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8125rem 0.375rem 0.8125rem 0.75rem;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-tile {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.625rem;
+  background: var(--bg);
+  color: var(--ink-2);
+}
+
+.menu-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-name {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-detail {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  margin-top: 0.0625rem;
+  font-variant-numeric: tabular-nums;
+  /* One line, ellipsized: wrapping split numbers from their units.
+     Fat trails, so it's what gets clipped first. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-log {
+  flex: none;
+  width: 2.125rem;
+  height: 2.125rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  transition:
+    transform 140ms ease,
+    filter 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-log:hover {
+  filter: brightness(1.05);
+}
+
+.menu-log:active {
+  transform: scale(0.88);
+}
+
+/* [source: src/styles.css lines 2389-2425] Pill buttons and descriptive copy (the .data-card wrapper itself is unused and removed). */
+/* ---- Data / backup card ---------------------------------------------------- */
+
+.data-sub {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.data-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+
+.data-btn {
+  padding: 0.5625rem 1.125rem;
+  border-radius: 999px;
+  background: var(--fill-quiet);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: transform 140ms ease;
+}
+
+.data-btn:active {
+  transform: scale(0.96);
+}
+
+.data-btn.primary {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* [source: src/styles.css lines 2426-2518] Floating frosted tab bar, bottom scrim, live ring icon. */
+/* ---- Tab bar ------------------------------------------------------------ */
+
+.bottom-scrim {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(8.75rem + var(--sab));
+  background: linear-gradient(to top, var(--bg) 42%, transparent);
+  pointer-events: none;
+  z-index: 9;
+}
+
+.tabbar-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(1.25rem + var(--sab));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.tabbar {
+  pointer-events: auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 5.875rem);
+  padding: 0.3125rem;
+  border-radius: 999px;
+  background: var(--blur-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow:
+    var(--shadow-float),
+    inset 0 0 0 0.5px var(--hairline);
+}
+
+.tab-indicator {
+  position: absolute;
+  top: 0.3125rem;
+  bottom: 0.3125rem;
+  left: 0.3125rem;
+  width: 5.875rem;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 1px 4px rgba(29, 29, 31, 0.1);
+  transition: transform 260ms cubic-bezier(0.3, 0.9, 0.35, 1);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4375rem;
+  padding: 0.625rem 0;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The active tab wears the accent; the pill behind it stays quiet. */
+.tab.active {
+  color: var(--accent-text);
+}
+
+.tab svg {
+  flex: none;
+}
+
+/* The Today icon fills with the day's tally, easing like the hero ring. */
+.tab-ring-arc {
+  transition:
+    stroke-dashoffset 700ms cubic-bezier(0.3, 0.8, 0.3, 1),
+    opacity 300ms ease,
+    stroke 400ms ease;
+}
+
+.tab-ring.over .tab-ring-arc {
+  stroke: var(--warn);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-ring-arc {
+    transition: none;
+  }
+}
+
+/* [source: src/styles.css lines 2519-2591] Accessibility: invisible ::after hit areas toward 44px. */
+/* ---- Invisible hit-area padding ------------------------------------------
+   Controls whose visuals sit under the 44px guideline get a transparent
+   pseudo-element extending the tappable box. Nothing changes on screen;
+   thumbs get room. Adjacent pairs (entry ⊕/✕) expand outward only so
+   their hit areas never overlap. */
+
+/* (.sheet-close is already position: absolute — don't list it here.) */
+.chip,
+.seg-btn,
+.toast-action,
+.weight-pill,
+.entry-repeat,
+.entry-delete,
+.insights-more,
+.drill-back,
+.backdate-btn {
+  position: relative;
+}
+
+.chip::after,
+.seg-btn::after,
+.tab::after,
+.switch::after,
+.toast-action::after,
+.weight-pill::after,
+.entry-repeat::after,
+.entry-delete::after,
+.insights-more::after,
+.drill-back::after,
+.backdate-btn::after,
+.sheet-close::after {
+  content: "";
+  position: absolute;
+  inset: -0.3125rem 0;
+}
+
+.chip::after {
+  /* Matches the chip row's vertical padding: any taller and the row
+     (overflow-x: auto) would grow a scrollbar. */
+  inset: -0.25rem 0;
+}
+
+.switch::after {
+  inset: -0.5625rem -0.375rem;
+}
+
+.toast-action::after {
+  inset: -0.625rem -0.375rem;
+}
+
+.weight-pill::after {
+  inset: -0.4375rem 0;
+}
+
+/* The 6px visual gap between ⊕ and ✕ lets each hit area take 2px of it
+   and still leave 2px of dead space between them. */
+.entry-repeat::after {
+  inset: -0.4375rem -0.125rem -0.4375rem -0.25rem;
+}
+
+.entry-delete::after {
+  inset: -0.4375rem -0.25rem -0.4375rem -0.125rem;
+}
+
+.insights-more::after,
+.drill-back::after {
+  inset: -0.375rem 0;
+}
+
+.sheet-close::after {
+  inset: -0.4375rem;
+}
+
+/* [source: src/styles.css lines 2592-2603] Accessibility: global reduced-motion clamp. */
+/* ---- Motion preferences -------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* [source: src/styles.css lines 2604-2625] Responsive: >= 40rem adjustments; then the neutral progress-bar fill (.fat) and its spacing. */
+/* ---- Wider screens ------------------------------------------------------- */
+
+@media (min-width: 40rem) {
+  .app {
+    padding-top: 0.5rem;
+  }
+
+  .hero {
+    padding-top: 3.5rem;
+  }
+
+}
+
+/* Fat is the quieter macro: same thin bar, neutral fill. */
+.protein-bar-fill.fat {
+  background: var(--ink-3);
+}
+
+.hero-protein.fat {
+  margin-top: 0.5rem;
+}
+
+/* [source: src/styles.css lines 2626-2764] Info pill, line chart, header pill quiet variant, checklist picker. */
+/* ---- v2.7: weight tracking + meals -------------------------------------- */
+
+/* Weight pill under the hero: ghost invite, quiet number once logged. */
+.weight-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.75rem;
+  padding: 0.3125rem 0.875rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--card);
+  color: var(--ink-2);
+  box-shadow: var(--shadow-card);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease;
+}
+
+.weight-pill:active {
+  transform: scale(0.95);
+}
+
+.weight-pill.ghost {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink-3);
+}
+
+/* Weight trend line (same chart language as the weekly bars). */
+.exline-chart {
+  overflow: visible;
+}
+
+.exline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.exdot {
+  fill: var(--card);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.exdot.now {
+  fill: var(--accent);
+}
+
+.exval {
+  font-weight: 600;
+}
+
+.weight-card {
+  margin-top: 1.25rem;
+}
+
+/* Menu head fits two actions. */
+.menu-head-actions {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+.menu-add.quiet {
+  background: none;
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+/* Meal builder: a checklist of saved foods with a running total. */
+.meal-picker {
+  margin: 0.25rem 0 0.375rem;
+  border-radius: 1rem;
+  background: var(--bg);
+  padding: 0.25rem;
+  max-height: 14rem;
+  overflow-y: auto;
+}
+
+.meal-option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.meal-option.on {
+  background: var(--card);
+}
+
+.meal-check {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
+  color: var(--accent-ink);
+}
+
+.meal-check.on {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.meal-option-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 550;
+}
+
+.meal-option-cal {
+  flex: none;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.meal-total {
+  margin: 0.125rem 0.25rem 0.625rem;
+  text-align: right;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* [source: src/styles.css lines 2765-2880] First-launch page layout (.welcome-leaving removed: unused). */
+/* ---- Welcome (one-time landing page for fresh installs) ----------------- */
+
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  padding: calc(var(--sat) + 1.25rem) 1.75rem calc(var(--sab) + 1.375rem);
+  /* On a very short screen or with zoomed text the page scrolls rather
+     than clipping: the flex sections never shrink below their content. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: welcome-in 400ms cubic-bezier(0.25, 0.8, 0.35, 1) both;
+}
+
+.welcome-top,
+.welcome-body {
+  flex-shrink: 0;
+}
+
+@keyframes welcome-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes welcome-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome,
+  .welcome-leaving {
+    animation: none;
+  }
+}
+
+.welcome-top {
+  /* The lockup owns the top quarter of the screen, nudged a little
+     lower so it doesn't crowd the status bar. */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  transform: translateY(0.8125rem);
+}
+
+.welcome-logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1.0625rem;
+  box-shadow: var(--shadow-card);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.welcome-body {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.welcome-mark {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  user-select: none;
+}
+
+.welcome-title {
+  margin: 0.875rem 0 0;
+  /* Sized so the headline holds one line on the reference width; the
+     proportional root font keeps that true on every phone. */
+  font-size: 1.5625rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  /* If it ever wraps (the narrowest phones), wrap evenly rather than
+     leaving "calories" alone on the second line. */
+  text-wrap: balance;
+}
+
+.welcome-line {
+  margin: 1rem auto 0;
+  max-width: 34ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.welcome-actions {
+  flex: none;
+  margin-top: 1.5rem;
+}
+
+/* [source: src/styles.css lines 2881-3010] TALLY-SPECIFIC brand delighter. Reference only: sibling apps design their own. */
+/* ---- Welcome delighter: the tally draws itself --------------------------
+   Tap Start and the page clears while the icon's tally is drawn stroke by
+   stroke (a haptic tick each), the slash lands, and the page fades into
+   Today. Timings mirror STROKE_TICKS in Welcome.tsx. */
+
+.welcome.striking .welcome-top,
+.welcome.striking .welcome-body,
+.welcome.striking .welcome-actions {
+  animation: fade-away 260ms ease both;
+}
+
+@keyframes fade-away {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.welcome.striking {
+  animation: welcome-out 420ms ease both;
+  animation-delay: 1780ms;
+}
+
+.welcome-strokes {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.stroke-group {
+  position: relative;
+  width: 11.875rem;
+  height: 9.375rem;
+  /* Optical nudge: the slash overhangs the bars asymmetrically, so the
+     box is shifted until the drawn shape's bbox centers on screen. */
+  --nudge: translate(0.375rem, 0.125rem);
+  transform: var(--nudge);
+}
+
+.welcome.striking .stroke-group {
+  animation: strokes-pop 240ms ease both;
+  animation-delay: 1170ms;
+}
+
+.stroke {
+  position: absolute;
+  top: 0.9375rem;
+  width: 1.0625rem;
+  height: 7.5rem;
+  border-radius: 0.5625rem;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+
+.welcome.striking .stroke {
+  animation: stroke-in 300ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.stroke.s1 {
+  left: 1.375rem;
+  animation-delay: 240ms;
+}
+
+.stroke.s2 {
+  left: 4rem;
+  animation-delay: 360ms;
+}
+
+.stroke.s3 {
+  left: 6.625rem;
+  animation-delay: 480ms;
+}
+
+.stroke.s4 {
+  left: 9.25rem;
+  animation-delay: 600ms;
+}
+
+.stroke-slash {
+  position: absolute;
+  left: 0.5rem;
+  top: 6.375rem;
+  width: 11rem;
+  height: 1.0625rem;
+  border-radius: 0.5625rem;
+  background: var(--accent);
+  transform: rotate(-22deg) scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.welcome.striking .stroke-slash {
+  animation: slash-in 320ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  animation-delay: 810ms;
+}
+
+@keyframes stroke-in {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes slash-in {
+  from {
+    transform: rotate(-22deg) scaleX(0);
+  }
+  to {
+    transform: rotate(-22deg) scaleX(1);
+  }
+}
+
+@keyframes strokes-pop {
+  0% {
+    transform: var(--nudge) scale(1);
+  }
+  45% {
+    transform: var(--nudge) scale(1.05);
+  }
+  100% {
+    transform: var(--nudge) scale(1);
+  }
+}
+
+/* [source: src/styles.css lines 3011-3142] Insights card: segmented range, top list, split bars, flip-to-cycle stat, hero tap-flip. */
+/* ---- Insights card (History) -------------------------------------------- */
+
+.insights-card {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.25rem 1.125rem;
+}
+
+.seg.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.insights-empty {
+  margin: 1rem 0 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.insights-stats {
+  margin-top: 1rem;
+}
+
+.insights-sub {
+  margin: 1.25rem 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.insights-foods {
+  list-style: none;
+  margin: 0.375rem 0 0;
+}
+
+.ifood {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.9375rem;
+}
+
+.ifood:last-child {
+  border-bottom: 0;
+}
+
+.ifood-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.ifood-count {
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ifood-cal {
+  min-width: 4.5rem;
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ifood-cal .u,
+.tstat-v .u {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.insights-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.insights-split {
+  margin-top: 0.625rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+}
+
+.isplit {
+  display: grid;
+  grid-template-columns: auto 1fr 2.5rem;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+}
+
+.isplit-label {
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.isplit-hours {
+  font-size: 0.6875rem;
+  color: var(--ink-3);
+}
+
+.isplit-bar {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+
+.isplit-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 300ms cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+
+.isplit-cal {
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* [source: src/styles.css lines 3143-3226] Flip animation for stats and the hero number. */
+/* ---- Macro stat flip (protein <-> fat) ----------------------------------- */
+
+.tstat-flippable {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The quiet cue that this stat flips (protein ↔ fat) on tap. */
+.tstat-flippable .tstat-l {
+  text-decoration: underline dotted var(--ink-3);
+  text-underline-offset: 0.1875rem;
+}
+
+/* The hero number flips between calories and kilojoules on tap. */
+.hero-flip {
+  display: block;
+  width: 100%;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-flip.eflip-out {
+  animation: stat-flip-out 150ms ease-in both;
+}
+
+.hero-flip.eflip-in {
+  animation: stat-flip-in 190ms cubic-bezier(0.2, 1.1, 0.4, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-flip.eflip-out,
+  .hero-flip.eflip-in {
+    animation: none;
+  }
+}
+
+.tstat.flip-out {
+  animation: stat-flip-out 150ms ease-in both;
+}
+
+.tstat.flip-in {
+  animation: stat-flip-in 190ms cubic-bezier(0.2, 1.1, 0.4, 1) both;
+}
+
+@keyframes stat-flip-out {
+  from {
+    transform: perspective(16rem) rotateX(0deg);
+  }
+  to {
+    transform: perspective(16rem) rotateX(88deg);
+  }
+}
+
+@keyframes stat-flip-in {
+  from {
+    transform: perspective(16rem) rotateX(-88deg);
+  }
+  to {
+    transform: perspective(16rem) rotateX(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tstat.flip-out,
+  .tstat.flip-in {
+    animation: none;
+  }
+}
+
+/* The Week hero average sits below the range toggle. */
+.insights-card .trend-avg {
+  margin-top: 1rem;
+}
+
+.insights-more {
+  display: block;
+  margin: 0.5rem 0 0;
+  padding: 0.25rem 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  /* Accent, matching every other tappable text — grey read as a footnote. */
+  color: var(--accent-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* [source: src/styles.css lines 3227-3389] Two-page hero carousel (scroll-snap + dots) and a ruled value/target list. */
+/* ---- v2.17: electrolytes ---------------------------------------------------
+   With "Track electrolytes" on, the hero becomes a two-page carousel:
+   ring + macros, then today's electrolytes against their targets. Native
+   scroll-snap does the swiping; the dots mirror it. */
+
+.hero-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.hero-track::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-page {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-page-micros {
+  justify-content: center;
+  padding: 0.75rem 0.5rem;
+}
+
+.hero-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.hero-dot {
+  position: relative;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--ink-3);
+  opacity: 0.45;
+  transition:
+    opacity 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-dot.active {
+  background: var(--accent);
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+.hero-dot::after {
+  content: "";
+  position: absolute;
+  inset: -0.75rem;
+}
+
+/* The electrolytes page: the sodium:potassium ratio up top, then one
+   compact row per electrolyte with its value against the target. */
+.micro-panel {
+  width: 100%;
+  max-width: 19rem;
+}
+
+.micro-ratio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.875rem;
+}
+
+.micro-ratio-v {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-ratio-l {
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.micro-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  padding: 0.4375rem 0;
+}
+
+.micro-row + .micro-row {
+  border-top: 1px solid var(--hairline);
+}
+
+.micro-label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: left; /* the hero centers text; rows read as a list */
+}
+
+.micro-value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.micro-value.over {
+  color: var(--warn);
+}
+
+.micro-value.met {
+  color: var(--accent-text);
+}
+
+.micro-target,
+.micro-unit {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.micro-unit {
+  font-size: 0.8125rem;
+}
+
+.micro-bar {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0.375rem 0 0;
+}
+
+/* Sodium is a limit: neutral fill while under, amber once past it. */
+.protein-bar-fill.limit {
+  background: var(--ink-3);
+}
+
+.protein-bar-fill.over {
+  background: var(--warn);
+}
+
+/* The electrolyte fields behind the "+ electrolytes" reveal. */
+.add-micros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.add-micros .unit {
+  white-space: nowrap;
+}
+
+/* [source: src/styles.css lines 3390-3429] Two-up compact field grid with small labels. */
+/* ---- v2.17.1: compact target grids in Settings ----------------------------
+   Six full-height rows for six numbers made the sheet a scroll. Targets
+   now sit two-up under their toggle: a small label, the field, nothing
+   else. Same fields, same hit sizes, half the height. */
+.target-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 0.625rem;
+  margin: 0.625rem 0.125rem 0;
+}
+
+.target-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.target-label {
+  padding-left: 0.125rem;
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+.target-cell .field input {
+  padding: 0.6875rem 0.5rem 0.6875rem 0.875rem;
+  font-size: max(1rem, 16px);
+}
+
+.target-cell .field .unit {
+  padding-right: 0.875rem;
+}
+
+.target-note {
+  grid-column: 1 / -1;
+  margin-top: -0.125rem;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+/* [source: src/styles.css lines 3430-3473] Top-bar label entrance and accent period icon. */
+/* ---- v2.18: top bar greeting ----------------------------------------------
+   Opens with a time-of-day line and a small accent icon rising in
+   beside it, then settles into the weekday. */
+.topbar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  animation: topbar-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.period-icon {
+  color: var(--accent);
+  animation: period-rise 640ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes topbar-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes period-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4375rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar-label,
+  .period-icon {
+    animation: none;
+  }
+}

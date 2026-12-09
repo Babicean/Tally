@@ -1,0 +1,58 @@
+/* ===== Catalogue chrome (NOT part of the design system) =====================
+   Layout for this preview page only. Every rule is prefixed .pv- and uses the
+   system's own tokens so it themes with the components. */
+.pv-wrap { max-width: 78rem; margin: 0 auto; padding: calc(var(--sat) + 1.5rem) 1.375rem calc(6rem + var(--sab)); }
+.pv-header { max-width: 46rem; }
+.pv-kicker { font-size: 0.75rem; color: var(--ink-3); letter-spacing: 0.04em; }
+.pv-title { padding: 0.5rem 0 0; }
+.pv-lede { max-width: 42rem; line-height: 1.55; }
+.pv-lede code, .pv-caption code, .pv-type code { font: 500 0.75rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink-2); }
+.pv-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0 1.25rem; margin-top: 0.5rem; }
+.pv-toc { margin-top: 1.5rem; font-size: 0.875rem; color: var(--ink-3); line-height: 1.8; }
+.pv-toc a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.pv-section { margin-top: 3rem; }
+.pv-h2 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 1rem; }
+.pv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 25.75rem), 1fr)); gap: 1.25rem; align-items: start; }
+.pv-specimen { margin: 0; padding: 1.375rem; border-radius: 1.25rem; box-shadow: inset 0 0 0 1px var(--hairline); min-width: 0; }
+.pv-specimen > *:not(.pv-caption) { max-width: 23rem; }
+.pv-wide { grid-column: 1 / -1; }
+.pv-card { background: var(--card); box-shadow: var(--shadow-card); }
+.pv-wide > *:not(.pv-caption) { max-width: none; }
+.pv-caption { margin-top: 1rem; font-size: 0.75rem; line-height: 1.5; color: var(--ink-3); max-width: none !important; }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.pv-relative { position: relative; display: inline-grid; }
+.pv-reset { margin: 0 !important; padding: 0 !important; display: inline; }
+.pv-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.75rem; }
+.pv-swatch { display: grid; grid-template-columns: 2.25rem 1fr; column-gap: 0.625rem; align-items: center; }
+.pv-chip { grid-row: span 3; width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; box-shadow: inset 0 0 0 1px var(--hairline); }
+.pv-swatch code { font: 600 0.75rem ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); }
+.pv-val { font: 0.6875rem ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink-2); overflow-wrap: anywhere; }
+.pv-role { font-size: 0.6875rem; color: var(--ink-3); }
+.pv-type { display: grid; gap: 0.625rem; }
+.pv-type > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; padding-bottom: 0.625rem; border-bottom: 1px solid var(--hairline); }
+.pv-type-num { margin: 0 !important; }
+.pv-radii { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.625rem; }
+.pv-radii > div { height: 3.25rem; display: grid; place-items: end center; padding-bottom: 0.25rem; background: var(--card); box-shadow: var(--shadow-card); font-size: 0.625rem; color: var(--ink-3); }
+.pv-shadows { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pv-shadow-demo { height: 4rem; display: grid; place-items: center; font-size: 0.75rem; color: var(--ink-2); }
+.pv-motion { display: grid; gap: 0.5rem; margin-bottom: 0.875rem; --pv-run: 12rem; }
+.pv-curve { display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; gap: 0.5rem; }
+.pv-track { position: relative; height: 0.75rem; border-radius: 999px; background: var(--hairline); width: 12.75rem; }
+.pv-dot { position: absolute; left: 0; top: 0; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--accent); }
+.pv-range { display: grid; gap: 0.25rem; margin-top: 1rem; }
+.pv-range input { accent-color: var(--accent); width: 100%; }
+.pv-static .tabbar-wrap, .pv-static .bottom-scrim { position: absolute; }
+.pv-tabhost { position: relative; height: 9rem; overflow: hidden; border-radius: 0.875rem; max-width: none !important; }
+.pv-tabhost .tabbar-wrap { bottom: 1.25rem; }
+.pv-tabhost .bottom-scrim { height: 8.75rem; }
+.pv-bleed .chips { margin: 0; padding: 0.25rem 0; }
+.pv-picklist { display: grid; gap: 0.25rem; }
+.pv-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+.pv-shot { margin: 0; }
+.pv-shot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.375rem; }
+.pv-shot img { width: 100%; border-radius: 0.75rem; box-shadow: var(--shadow-card); }
+.pv-missing { display: none; }
+/* Hit-area visualiser */
+.pv-hit .chip::after, .pv-hit .seg-btn::after, .pv-hit .tab::after, .pv-hit .switch::after, .pv-hit .toast-action::after, .pv-hit .weight-pill::after, .pv-hit .entry-repeat::after,
+.pv-hit .entry-delete::after, .pv-hit .insights-more::after, .pv-hit .drill-back::after, .pv-hit .backdate-btn::after, .pv-hit .sheet-close::after, .pv-hit .hero-dot::after, .pv-hit .add-macros-toggle::after {
+  outline: 1px dashed var(--danger); outline-offset: -1px; }
