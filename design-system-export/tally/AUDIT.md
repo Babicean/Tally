@@ -129,7 +129,7 @@ Final validation run: 2026-12-09, against commit `6125e3a` (v2.20.1). Every chec
 | 10 | Side-by-side visual comparison | `side-by-side.mjs` → `references/preview-vs-app-side-by-side.png`, inspected by eye | Same components, same rendering. Differences are content (the catalogue entry omits the carbs line, a shorter settings note, a different selected segment) and container width only |
 | 11 | Reference gallery images load | `check-preview` gallery pass with lazy loading disabled | 60 of 60 load, 0 missing; 103 screenshots on disk |
 | 12 | Proportional scaling | `getComputedStyle(html).fontSize` per width | 320→13.5, 360→13.98, 375→14.56, 390→15.15, 393→15.26, 412→16, 430→16.70, 768→16.7, 1024→16.7 px: matches `clamp(13.5px, 3.8835vw, 16.7px)` |
-| 13 | No credentials or personal data in the export | `grep -rI` over the export for the Supabase host and key prefix from `syncConfig.ts`, `service_role`, JWT headers, Play/App Store key names, and the owner's address | No matches. The only email shown anywhere is the placeholder `you@example.com` |
+| 13 | No credentials or personal data in the export | `grep -rI` over the export for the Supabase host and key prefix from `syncConfig.ts`, `service_role`, JWT headers, Play/App Store key names, and the owner's address | No matches. The email addresses that do appear are generic placeholders: `you@example.com` (signed-in view) and `you@gmail.com` / `name@gmail.com` (illustrating the email-typo suggestion, COMPONENTS §6.9 and the catalogue) |
 
 ### G2. What each label means after validation
 
